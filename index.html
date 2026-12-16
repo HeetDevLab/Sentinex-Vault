@@ -1,115 +1,1282 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d1b">
-<title>Sentinex Vault — Your Private Space | HeetDevLab</title>
-<meta name="description" content="Download the Sentinex Vault Android APK from HeetDevLab. Review installation guidance and current project information before installing.">
-<meta property="og:title" content="Sentinex Vault — Your Private Space">
-<meta property="og:description" content="Sentinex Vault Android APK by HeetDevLab.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Sentinex Vault | Private Encrypted Vault — HeetDevLab</title>
+<meta name="description" content="Sentinex Vault is a private, local-only Android vault by HeetDevLab. Photos, videos, files and audio encrypted on your device with AES-GCM. Nothing is uploaded. PIN + biometric unlock.">
+<meta property="og:title" content="Sentinex Vault — Your private space, protected">
+<meta property="og:description" content="AES-GCM encrypted on this device. 100% local, no cloud, nothing uploaded. PIN + biometric unlock.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://heetdevlab.github.io/Sentinex-Vault/">
-<link rel="icon" href="sentinex-vault-icon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2338bdf8' d='M32 3 54 11v18c0 15-9.4 26.4-22 32C19.4 55.4 10 44 10 29V11z'/%3E%3Crect x='22' y='29' width='20' height='16' rx='3' fill='%23071a3f'/%3E%3Cpath d='M26 29v-5a6 6 0 0 1 12 0v5' fill='none' stroke='%23071a3f' stroke-width='4'/%3E%3Ccircle cx='32' cy='37' r='3' fill='%2338bdf8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070b17;--panel:#0d1425;--panel2:#101b30;--line:rgba(151,190,226,.15);--text:#f3f8ff;--muted:#9baec7;--cyan:#25d9f2;--blue:#388bff;--green:#71f2c2;--max:1160px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 12% 5%,rgba(24,158,219,.14),transparent 36%),radial-gradient(ellipse at 88% 24%,rgba(71,73,220,.14),transparent 34%),linear-gradient(180deg,#080d1b,#070b17 60%,#090e1c)}
-#stars{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#8eefff;opacity:.45;animation:twinkle 4s ease-in-out infinite alternate}.orb{position:absolute;border-radius:50%;filter:blur(75px);opacity:.16;pointer-events:none;animation:drift 13s ease-in-out infinite alternate}.orb.one{width:260px;height:260px;background:#00cde8;top:18%;left:-130px}.orb.two{width:300px;height:300px;background:#5366ff;top:55%;right:-150px;animation-delay:-5s}
-@keyframes twinkle{from{opacity:.12;transform:scale(.7)}to{opacity:.8;transform:scale(1.4)}}@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(35px,-25px,0)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,217,242,.22)}50%{box-shadow:0 0 0 9px rgba(37,217,242,0)}}@keyframes shine{to{background-position:220% center}}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
-.navbar{position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(151,190,226,.12);background:rgba(7,11,23,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.05rem;letter-spacing:-.035em}.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#27dff1,#287dff);box-shadow:0 0 24px rgba(37,217,242,.2);color:#061225;font-size:19px}.brand span:last-child{color:#f5faff}.brand em{font-style:normal;color:var(--cyan)}.nav-links{display:flex;align-items:center;gap:26px;color:#bdcce0;font-size:.92rem}.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--cyan)}.nav-cta{padding:10px 15px;border:1px solid rgba(37,217,242,.34);border-radius:12px;color:#a9f6ff!important;background:rgba(37,217,242,.07)}.hamburger{display:none;border:1px solid var(--line);background:#0c1527;color:white;border-radius:11px;width:44px;height:42px;position:relative;cursor:pointer}.hamburger span{position:absolute;width:19px;height:2px;background:#eafaff;left:12px;border-radius:5px;transition:transform .25s,top .25s,opacity .2s}.hamburger span:nth-child(1){top:13px}.hamburger span:nth-child(2){top:19px}.hamburger span:nth-child(3){top:25px}.hamburger.active span:nth-child(1){top:19px;transform:rotate(45deg)}.hamburger.active span:nth-child(2){opacity:0}.hamburger.active span:nth-child(3){top:19px;transform:rotate(-45deg)}.nav-overlay{display:none}
-.hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px;padding:84px 0 78px;min-height:610px}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid rgba(37,217,242,.22);border-radius:999px;background:rgba(37,217,242,.06);color:#a8f5ff;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750}.status-dot{width:7px;height:7px;border-radius:50%;background:#f5c66b;box-shadow:0 0 12px #f5c66b;animation:pulse 2.2s infinite}.hero h1{font-size:clamp(2.8rem,6vw,5.25rem);letter-spacing:-.075em;line-height:1.01;margin:25px 0 22px;max-width:700px}.gradient-text{background:linear-gradient(100deg,#f7fbff 5%,#78edff 42%,#6c9cff 72%,#f7fbff 95%);background-size:220% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shine 8s linear infinite}.hero-copy{max-width:580px;color:#a8b8ce;font-size:1.08rem;line-height:1.85}.hero-copy strong{color:#e8f8ff;font-weight:650}.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:29px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;border-radius:13px;font-weight:750;font-size:.93rem;transition:transform .2s,box-shadow .2s,border-color .2s}.btn:hover{transform:translateY(-3px)}.btn-primary{background:linear-gradient(110deg,#2bd9ec,#4b91ff);color:#04101d;box-shadow:0 10px 35px rgba(37,217,242,.17)}.btn-secondary{border:1px solid var(--line);background:rgba(255,255,255,.025);color:#e0ebf8}.hero-note{display:flex;gap:17px;flex-wrap:wrap;margin-top:25px;color:#8196b2;font-size:.82rem}.hero-note span{display:flex;align-items:center;gap:7px}.hero-art{min-height:390px;display:grid;place-items:center;position:relative}.halo{position:absolute;width:min(380px,90%);aspect-ratio:1;border-radius:50%;border:1px solid rgba(37,217,242,.17);background:radial-gradient(circle,rgba(28,193,233,.13),rgba(35,78,150,.05) 50%,transparent 70%);box-shadow:inset 0 0 70px rgba(37,217,242,.06),0 0 80px rgba(33,127,255,.08)}.halo:before,.halo:after{content:"";position:absolute;border:1px solid rgba(80,180,255,.14);border-radius:50%;inset:25px;animation:spin 28s linear infinite}.halo:after{inset:53px;border-style:dashed;animation-direction:reverse;animation-duration:40s}@keyframes spin{to{transform:rotate(360deg)}}.app-icon{position:relative;width:210px;max-width:60%;filter:drop-shadow(0 24px 55px rgba(18,208,239,.2));animation:float 5s ease-in-out infinite}.app-icon svg{width:100%;height:auto;display:block}.floating-chip{position:absolute;padding:10px 13px;border:1px solid rgba(145,205,239,.17);background:rgba(10,20,39,.82);backdrop-filter:blur(12px);border-radius:13px;color:#dceaf9;font-size:.78rem;box-shadow:0 15px 40px rgba(0,0,0,.2)}.floating-chip b{color:var(--cyan)}.chip-a{top:16%;right:0}.chip-b{bottom:14%;left:0}
-.trust-strip{border-block:1px solid var(--line);background:rgba(255,255,255,.018)}.trust-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 0}.trust-item{display:flex;align-items:center;justify-content:center;gap:11px;color:#b7c7da;font-size:.9rem}.trust-item i{font-style:normal;font-size:1.15rem}
-.section{padding:86px 0}.section-head{text-align:center;max-width:690px;margin:0 auto 38px}.kicker{color:var(--cyan);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.section h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.12;letter-spacing:-.055em;margin:12px 0 14px}.section-head p{color:var(--muted);margin:0;font-size:1rem}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.feature-card{position:relative;overflow:hidden;min-height:220px;padding:24px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(19,31,53,.83),rgba(10,17,32,.82));transition:transform .25s,border-color .25s,background .25s}.feature-card:before{content:"";position:absolute;width:120px;height:120px;right:-70px;top:-70px;border-radius:50%;background:rgba(37,217,242,.12);filter:blur(25px);transition:transform .3s}.feature-card:hover{transform:translateY(-6px);border-color:rgba(37,217,242,.4);background:linear-gradient(145deg,rgba(19,39,62,.95),rgba(10,17,32,.92))}.feature-card:hover:before{transform:scale(1.6)}.feature-icon{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;background:rgba(37,217,242,.09);border:1px solid rgba(37,217,242,.15);margin-bottom:23px}.feature-card h3{margin:0 0 8px;font-size:1.03rem}.feature-card p{margin:0;color:#93a7c1;font-size:.89rem;line-height:1.75}
-.status-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;align-items:center;padding:34px;border:1px solid rgba(37,217,242,.19);border-radius:24px;background:linear-gradient(120deg,rgba(20,43,67,.82),rgba(13,20,37,.9));position:relative;overflow:hidden}.status-panel:after{content:"";position:absolute;right:-90px;top:-120px;width:280px;height:280px;border-radius:50%;background:rgba(40,182,255,.09);filter:blur(12px)}.status-panel h2{font-size:2rem;margin:9px 0 12px}.status-panel p{color:#a9bad0;margin:0}.status-label{display:inline-flex;align-items:center;gap:8px;color:#f7d89b;background:rgba(245,198,107,.08);border:1px solid rgba(245,198,107,.23);padding:8px 11px;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.08em}.status-points{display:grid;grid-template-columns:1fr 1fr;gap:13px;position:relative;z-index:1}.status-point{padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(3,9,20,.27);color:#d7e5f6;font-size:.88rem}.status-point span{display:block;color:#8fa6c1;font-size:.78rem;margin-top:4px}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.info-panel{padding:27px;border:1px solid var(--line);border-radius:20px;background:rgba(13,21,39,.75)}.info-panel h3{margin:0 0 12px;font-size:1.15rem}.info-panel p,.info-panel li{color:#9fb0c7;font-size:.93rem}.info-panel ul{padding-left:20px;margin-bottom:0}.info-panel li+li{margin-top:7px}.faq{max-width:820px;margin:auto}.faq-item{border-bottom:1px solid var(--line)}.faq-question{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 2px;background:none;border:0;color:#e7f0fb;text-align:left;font:inherit;font-weight:700;cursor:pointer}.faq-question span{color:var(--cyan);font-size:1.4rem;transition:transform .2s}.faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s}.faq-answer>div{overflow:hidden;color:#9eafc6;font-size:.92rem}.faq-item.open .faq-answer{grid-template-rows:1fr}.faq-item.open .faq-answer>div{padding:0 28px 19px 2px}.faq-item.open .faq-question span{transform:rotate(45deg)}
-.cta{padding:0 0 85px}.cta-box{text-align:center;padding:55px 25px;border:1px solid rgba(37,217,242,.2);border-radius:25px;background:radial-gradient(ellipse at 50% 0%,rgba(37,217,242,.11),transparent 55%),rgba(12,20,37,.8)}.cta-box h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.05em;margin:0 0 12px}.cta-box p{color:#9eb0c8;max-width:570px;margin:0 auto 24px}.footer{border-top:1px solid var(--line);padding:27px 0;color:#8094ae;font-size:.83rem}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer strong{color:#dce9f8}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a:hover{color:var(--cyan)}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:translateY(0)}.delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}.delay-3{transition-delay:.24s}
-@media(max-width:900px){.hero{gap:25px;padding:65px 0;grid-template-columns:1.05fr .95fr}.grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:clamp(2.7rem,7vw,4.4rem)}.floating-chip.chip-a{right:-6px}.status-panel{grid-template-columns:1fr}.status-points{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){.wrap{width:min(100% - 30px,var(--max))}.nav-inner{height:67px}.hamburger{display:block;z-index:3}.nav-links{display:none;position:absolute;top:67px;left:0;right:0;padding:14px 20px 20px;background:rgba(7,12,24,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:4px}.nav-links.open{display:flex;animation:rise .22s ease}.nav-links a{padding:12px;border-radius:10px}.nav-links a:hover{background:rgba(37,217,242,.07)}.nav-overlay{position:fixed;inset:67px 0 0;background:rgba(0,0,0,.36);z-index:-1}.nav-overlay.open{display:block}.hero{grid-template-columns:1fr;text-align:center;padding:56px 0 48px;gap:10px;min-height:unset}.hero-copy{margin-inline:auto;font-size:1rem}.hero-actions,.hero-note{justify-content:center}.hero-art{min-height:310px;grid-row:1}.app-icon{width:160px}.halo{width:285px}.chip-a{top:9%;right:2%}.chip-b{bottom:8%;left:1%}.section{padding:64px 0}.section-head{margin-bottom:27px}.grid{gap:12px}.feature-card{padding:18px;min-height:210px}.feature-icon{margin-bottom:17px}.trust-inner{grid-template-columns:1fr;gap:11px;padding:17px 0}.trust-item{justify-content:flex-start}.status-panel{padding:23px}.status-panel h2{font-size:1.7rem}.status-points{gap:9px}.status-point{padding:12px;font-size:.82rem}.about-grid{grid-template-columns:1fr}.cta{padding-bottom:60px}.cta-box{padding:38px 20px}.footer-inner{flex-direction:column;align-items:flex-start}.footer-links{gap:14px}}
-@media(max-width:390px){.grid{grid-template-columns:1fr}.feature-card{min-height:auto}.status-points{grid-template-columns:1fr}.hero h1{font-size:2.65rem}.hero-art{min-height:285px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+:root{--blue:#1d6ff2;--blue-dark:#0f4fd0;--cyan:#38bdf8;--teal:#0db39a;--violet:#7c5cff;--amber:#f5a623;--bg:#f7faff;--surface:#eef4fd;--card:#fff;--ink:#0d1d3d;--muted:#54678c;--line:#dfe9f7;--nav:rgba(247,250,255,.85);--shadow:0 24px 60px -24px rgba(13,60,140,.28);--glow:rgba(29,111,242,.16)}
+html[data-theme="dark"]{--bg:#050e21;--surface:#091731;--card:#0a1a38;--ink:#ebf2fe;--muted:#a4b7da;--line:#1b2f55;--nav:rgba(5,14,33,.85);--shadow:0 24px 60px -24px rgba(0,0,0,.7);--glow:rgba(56,189,248,.18)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;transition:background .5s,color .5s;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:'Sora','Manrope',sans-serif;line-height:1.12;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding:clamp(60px,9vw,104px) 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:2px}
+.sec-head{max-width:680px;margin-bottom:clamp(32px,5vw,50px)}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .eyebrow::after{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:2px}
+.sec-head h2{font-size:clamp(1.9rem,4.6vw,2.85rem);font-weight:800;margin:14px 0 12px}
+.sec-head p{color:var(--muted);font-size:1.04rem}
+.grad{background:linear-gradient(92deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:13px 26px;border-radius:16px;font-weight:800;font-size:.98rem;border:1px solid transparent;transition:transform .25s,box-shadow .25s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:#fff;box-shadow:0 14px 34px -12px rgba(29,111,242,.65)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.rv{transform:translateY(24px);transition:transform .85s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+.rv.in{transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:80}
+nav{position:fixed;inset:0 0 auto;z-index:60;background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;height:68px}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Sora';font-weight:800;font-size:1.05rem;margin-right:auto;min-height:44px}
+.bic{width:40px;height:40px;border-radius:11px;background:linear-gradient(150deg,#0b2a5e,#071a3f);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgba(56,189,248,.8);flex:none}
+.brand small{display:block;font-family:'Manrope';font-weight:700;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;gap:4px}
+.nav-links a{padding:10px 14px;border-radius:12px;font-weight:700;font-size:.93rem;color:var(--muted);min-height:44px;display:flex;align-items:center;transition:.25s}
+.nav-links a:hover{color:var(--ink);background:var(--surface)}
+.theme-btn{width:58px;height:36px;flex:none;border-radius:99px;border:1px solid var(--line);background:var(--surface);position:relative;padding:0}
+.theme-btn .knob{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--amber),#ffcf5c);display:grid;place-items:center;font-size:14px;transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .4s}
+html[data-theme="dark"] .theme-btn .knob{transform:translateX(22px);background:linear-gradient(135deg,var(--blue),var(--violet))}
+.nav-cta{min-height:44px;padding:10px 20px;border-radius:13px;font-size:.92rem}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;place-items:center;color:var(--ink)}
+.mobile-menu{display:none;flex-direction:column;padding:10px 20px 20px;gap:2px}
+.mobile-menu a{padding:13px 12px;border-radius:12px;font-weight:700;min-height:48px;display:flex;align-items:center}
+.mobile-menu.open{display:flex}
+@media(max-width:880px){.nav-links,.nav-cta{display:none}.burger{display:grid}}
+.hero{padding:calc(68px + clamp(34px,6vw,68px)) 0 clamp(52px,8vw,92px);overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(560px 380px at 88% 8%,var(--glow),transparent 65%),radial-gradient(520px 420px at -8% 90%,var(--glow),transparent 65%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,72px);align-items:center}
+.live-pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 15px;font-size:.8rem;font-weight:800;letter-spacing:.05em;box-shadow:var(--shadow)}
+.live-pill i{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(13,179,154,.5)}70%{box-shadow:0 0 0 9px rgba(13,179,154,0)}100%{box-shadow:0 0 0 0 rgba(13,179,154,0)}}
+.app-id{display:flex;align-items:center;gap:16px;margin-top:26px}
+.big-ic{width:76px;height:76px;border-radius:20px;background:linear-gradient(150deg,#0d2f66,#060f26);display:grid;place-items:center;box-shadow:0 22px 44px -16px rgba(56,189,248,.75);flex:none}
+.app-id h2{font-size:1.5rem;font-weight:800}
+.app-id p{color:var(--muted);font-weight:600}
+.hero h1{font-size:clamp(2.45rem,6.2vw,4.15rem);font-weight:800;margin:24px 0 16px}
+.hero .sub{color:var(--muted);font-size:clamp(1.02rem,2vw,1.15rem);max-width:545px}
+.hero-ctas{display:flex;gap:13px;flex-wrap:wrap;margin:28px 0 14px}
+.apk-note{font-size:.86rem;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:.83rem;padding:8px 14px;border-radius:99px}
+.chip svg{color:var(--teal);flex:none}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr}}
+.stage{position:relative;display:flex;justify-content:center;padding:8px 0 4px}
+.orbit{position:absolute;inset:50% auto auto 50%;width:min(500px,94vw);aspect-ratio:1;transform:translate(-50%,-50%);border:1.5px dashed var(--line);border-radius:50%;animation:spin 48s linear infinite;pointer-events:none}
+.orbit::before,.orbit::after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+.orbit::before{top:6%;left:16%}.orbit::after{bottom:9%;right:11%;background:var(--blue);box-shadow:0 0 18px var(--blue)}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.phone{position:relative;width:min(308px,86vw);aspect-ratio:9/19.6;background:#0a1220;border-radius:46px;padding:9px;box-shadow:0 46px 92px -30px rgba(4,20,55,.8),inset 0 0 0 2px rgba(255,255,255,.09);z-index:2}
+.screen{position:relative;height:100%;border-radius:38px;overflow:hidden;background:#060d1d;color:#eef4ff;display:flex;flex-direction:column}
+.punch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:13px;height:13px;background:#01040c;border-radius:50%;z-index:9;box-shadow:inset 0 0 3px rgba(56,189,248,.8)}
+.statusbar{position:relative;display:flex;justify-content:space-between;align-items:center;padding:10px 22px 4px;font-size:.72rem;font-weight:700;z-index:3}
+.sic{display:flex;gap:5px;align-items:center;opacity:.92}
+.gesture{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:99px;background:rgba(255,255,255,.4);z-index:9}
+.view{position:absolute;inset:0;padding-top:36px;display:none;flex-direction:column}
+.view.on{display:flex;animation:vin .45s cubic-bezier(.22,1,.36,1)}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.vscroll{flex:1;overflow-y:auto;padding:6px 18px 96px;scrollbar-width:none}
+.vscroll::-webkit-scrollbar{display:none}
+.vscroll.nonav{padding-bottom:26px}
+.lock{padding:64px 26px 30px;align-items:center;text-align:center;background:radial-gradient(260px 220px at 85% -5%,rgba(56,189,248,.35),transparent 65%),radial-gradient(240px 240px at -10% 105%,rgba(124,92,255,.3),transparent 65%),#060d1d}
+.lock .lic{width:66px;height:66px;border-radius:19px;background:linear-gradient(150deg,#0d2f66,#060f26);display:grid;place-items:center;box-shadow:0 16px 34px -10px rgba(56,189,248,.7);margin-bottom:14px}
+.lock h3{font-size:1.18rem}.lp{font-size:.82rem;color:#9db4dd;margin-top:4px}
+.dots{display:flex;justify-content:center;gap:15px;margin:26px 0 8px}
+.dots i{width:13px;height:13px;border-radius:50%;border:2px solid rgba(157,180,221,.65);transition:.25s}
+.dots i.fill{background:#fff;border-color:#fff;transform:scale(1.15);box-shadow:0 0 14px rgba(255,255,255,.7)}
+.pin-msg{font-size:.78rem;font-weight:700;min-height:20px;color:#8fd8ff}
+.pin-msg.err{color:#ffb3ab}
+.shake{animation:shake .45s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto;width:100%}
+.key{height:58px;border-radius:50%;aspect-ratio:1;max-width:64px;width:100%;margin-inline:auto;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;font-family:'Sora';font-size:1.3rem;font-weight:600;display:grid;place-items:center;transition:background .2s,transform .15s;line-height:1}
+.key small{display:block;font-size:.5rem;letter-spacing:.22em;color:#9db4dd;font-family:'Manrope';font-weight:800;margin-top:1px}
+.key:hover{background:rgba(255,255,255,.15)}.key:active{transform:scale(.92)}
+.key.ghost{background:transparent;border-color:transparent;color:#8fd8ff;font-size:1.15rem}
+.ahead{display:flex;align-items:center;gap:11px;margin:8px 0 16px}
+.aic{width:42px;height:42px;border-radius:12px;background:linear-gradient(150deg,#0d2f66,#060f26);display:grid;place-items:center;flex:none}
+.ahead b{font-family:'Sora';font-size:1.02rem;display:block;line-height:1.2}
+.ahead span{font-size:.74rem;color:#93a9cf;font-weight:600}
+.pill{margin-left:auto;background:rgba(56,189,248,.16);color:#5cc9fb;font-size:.66rem;font-weight:800;letter-spacing:.1em;padding:6px 11px;border-radius:99px;flex:none}
+.greet{font-family:'Sora';font-size:1.85rem;font-weight:800;letter-spacing:-.02em}
+.gsub{color:#93a9cf;font-size:.86rem;font-weight:600;margin:3px 0 18px}
+.prot{background:linear-gradient(140deg,rgba(13,90,110,.55),rgba(10,50,80,.55));border:1px solid rgba(56,189,248,.3);border-radius:22px;padding:17px;margin-bottom:20px}
+.prow{display:flex;gap:13px;align-items:center}
+.pic{width:46px;height:46px;border-radius:50%;background:rgba(10,25,55,.65);display:grid;place-items:center;flex:none}
+.prot small{color:#a8c4e8;font-weight:600;font-size:.76rem;display:block}
+.prot b{font-family:'Sora';font-size:1.04rem;line-height:1.25}
+.prot p{color:#b9cdea;font-size:.8rem;margin-top:12px;line-height:1.55}
+.asec{font-family:'Sora';font-size:1.18rem;font-weight:700;margin:0 0 12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.vcard{background:#101c33;border:1px solid #1c2c4c;border-radius:20px;padding:16px;text-align:left;color:#eef4ff;width:100%;transition:.25s}
+.vcard:hover{border-color:rgba(56,189,248,.55);transform:translateY(-2px)}
+.vic{width:44px;height:44px;border-radius:50%;background:#1a2c4f;display:grid!important;place-items:center;margin-bottom:26px}
+.pic,.sic2{display:grid!important}
+.ahead span{white-space:nowrap;font-size:.7rem}.ahead b{white-space:nowrap;font-size:.98rem}
+.vcard b{font-size:.92rem}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.qtile{background:#101c33;border:1px solid #1c2c4c;border-radius:18px;padding:15px 4px 13px;color:#eef4ff;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:700;font-size:.76rem;transition:.25s}
+.qtile:hover{border-color:rgba(56,189,248,.55);transform:translateY(-2px)}
+.ov{background:#101c33;border:1px solid #1c2c4c;border-radius:22px;padding:18px}
+.orow{display:flex;align-items:center;gap:10px}
+.ov b{font-family:'Sora';font-size:1.05rem}
+.osub{color:#93a9cf;font-size:.78rem;font-weight:600}
+.donut-wrap{display:flex;align-items:center;gap:18px;margin:18px 0 14px}
+.donut{position:relative;width:104px;height:104px;flex:none}
+.donut svg{transform:rotate(-90deg)}
+.dc{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.dc b{font-family:'Sora';font-size:1.5rem;line-height:1}
+.dc span{font-size:.64rem;color:#93a9cf;font-weight:700}
+.legend{flex:1;display:flex;flex-direction:column;gap:9px;font-size:.8rem;font-weight:600;color:#c3d4f2}
+.legend div{display:flex;align-items:center;gap:8px}
+.legend i{width:9px;height:9px;border-radius:50%;flex:none}
+.legend b{margin-left:auto;font-family:'Sora';color:#fff}
+.ofoot{border-top:1px solid #1c2c4c;padding-top:12px;color:#a8c4e8;font-size:.78rem;font-weight:600}
+.bnav{position:absolute;left:14px;right:14px;bottom:16px;z-index:8;background:rgba(13,24,46,.94);border:1px solid #22355c;border-radius:26px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px}
+.bnav button{background:none;border:0;color:#93a9cf;font-weight:700;font-size:.68rem;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 2px;min-height:48px;justify-content:center}
+.nic{width:52px;height:28px;border-radius:99px;display:grid;place-items:center;transition:.3s}
+.bnav button.on{color:#4fc3f7}
+.bnav button.on .nic{background:#3d3a52}
+.ltitle{font-family:'Sora';font-size:1.8rem;font-weight:800;letter-spacing:-.02em}
+.lsub{color:#93a9cf;font-size:.83rem;font-weight:600;margin:4px 0 16px;line-height:1.5}
+.trow{display:flex;align-items:flex-start;gap:12px}
+.icon-btn{width:46px;height:46px;border-radius:15px;border:1px solid #22355c;background:#0d1830;color:#c3d4f2;display:grid;place-items:center;flex:none;margin-left:auto}
+.icon-btn.back{margin-left:0;color:#4fc3f7}
+.add-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#4fc3f7,#29b6f6);color:#04263c;border:0;font-weight:800;font-size:.88rem;border-radius:17px;padding:14px 18px;margin-left:auto;flex:none;box-shadow:0 12px 26px -10px rgba(56,189,248,.7)}
+.big-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,#4fc3f7,#29b6f6);color:#04263c;border:0;font-weight:800;font-size:.95rem;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 14px 28px -12px rgba(56,189,248,.7)}
+.search-row{display:flex;gap:10px;margin-bottom:14px}
+.search{flex:1;background:#101c33;border:1px solid #1c2c4c;border-radius:17px;padding:0 16px;display:flex;align-items:center;min-width:0}
+.search input{background:none;border:0;outline:0;color:#eef4ff;font:inherit;font-size:.84rem;width:100%;height:50px}
+.search input::placeholder{color:#7e95bd}
+.sort-chip{background:#101c33;border:1px solid #1c2c4c;color:#4fc3f7;font-weight:700;font-size:.82rem;border-radius:17px;padding:0 16px;flex:none}
+.frow{display:flex;align-items:center;gap:13px;background:#101c33;border:1px solid #1c2c4c;border-radius:20px;padding:13px 15px;margin-bottom:11px;width:100%;text-align:left;color:#eef4ff}
+.fic{width:52px;height:52px;border-radius:16px;background:#1a2c4f;display:grid;place-items:center;flex:none;color:#4fc3f7;font-family:'Sora';font-weight:800;font-size:.78rem}
+.fmeta{min-width:0;flex:1}
+.frow b{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frow .fmeta span{color:#93a9cf;font-size:.76rem;font-weight:600}
+.star{background:none;border:0;color:#7e95bd;width:38px;height:44px;display:grid;place-items:center;flex:none}
+.star.on{color:var(--amber)}.star.on svg{fill:var(--amber)}
+.fchev{color:#93a9cf;flex:none}
+.empty{display:none;text-align:center;color:#93a9cf;font-weight:600;font-size:.85rem;padding:26px 10px}
+.tip{display:flex;gap:13px;background:#101c33;border:1px solid #1c2c4c;border-radius:20px;padding:15px;margin-bottom:16px;color:#b9cdea;font-size:.82rem;line-height:1.55}
+.tic{width:40px;height:40px;border-radius:50%;background:#1a2c4f;color:#4fc3f7;display:grid;place-items:center;font-family:'Sora';font-weight:800;flex:none}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ptile{aspect-ratio:3/4.1;border-radius:18px;position:relative;overflow:hidden;border:1px solid #22355c}
+.ptile::after{content:"";position:absolute;inset:auto 0 0;height:44%;background:linear-gradient(transparent,rgba(3,8,20,.75))}
+.ptile span{position:absolute;left:11px;bottom:9px;z-index:2;font-size:.68rem;font-weight:800;color:#dbeafe}
+.plock{position:absolute;top:9px;right:9px;z-index:2;width:26px;height:26px;border-radius:50%;background:rgba(3,10,26,.65);display:grid;place-items:center;color:#5cc9fb}
+.set-label{font-size:.68rem;font-weight:800;letter-spacing:.14em;color:#93a9cf;margin:20px 2px 11px}
+.srow{display:flex;align-items:center;gap:14px;background:#101c33;border:1px solid #1c2c4c;border-radius:20px;padding:15px;margin-bottom:11px;width:100%;text-align:left;color:#eef4ff}
+.sic2{width:48px;height:48px;border-radius:50%;background:#1a2c4f;display:grid;place-items:center;flex:none}
+.srow b{display:block;font-size:.93rem}
+.srow .smeta span{color:#93a9cf;font-size:.77rem;font-weight:600;line-height:1.45;display:block}
+.tgl{margin-left:auto;width:52px;height:30px;border-radius:99px;background:#2a3c61;border:0;position:relative;flex:none;transition:.35s;padding:0}
+.tgl i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#8fa8cf;transition:.35s cubic-bezier(.34,1.56,.64,1)}
+.tgl.on{background:linear-gradient(90deg,var(--violet),var(--cyan))}
+.tgl.on i{left:25px;background:#aee6ff}
+.player-card{background:#101c33;border:1px solid #1c2c4c;border-radius:26px;padding:26px 20px 22px;text-align:center;margin-top:14px}
+.art{width:150px;height:150px;border-radius:50%;margin:6px auto 18px;background:conic-gradient(from 210deg,#0ea5e9,#1d6ff2,#7c5cff,#0db39a,#0ea5e9);display:grid;place-items:center;box-shadow:0 24px 44px -16px rgba(56,189,248,.65)}
+.ain{width:118px;height:118px;border-radius:50%;background:#0a1830;display:grid;place-items:center;color:#5cc9fb}
+.art.spin{animation:spin2 7s linear infinite}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.ready{color:#b9cdea;font-weight:700;font-size:.86rem;margin-bottom:18px}
+.seek{height:5px;border-radius:99px;background:#2a3c61;position:relative;margin:0 2px}
+.seek i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:var(--cyan)}
+.seek b{position:absolute;top:50%;left:0;width:15px;height:15px;border-radius:50%;background:var(--cyan);transform:translate(-50%,-50%)}
+.times{display:flex;justify-content:space-between;color:#93a9cf;font-size:.74rem;font-weight:700;margin:8px 2px 18px}
+.pcontrols{display:flex;align-items:center;gap:11px}
+.skip{width:58px;height:48px;border-radius:15px;border:1px solid #2a3c61;background:none;color:#c3d4f2;font-weight:800;font-size:.8rem;flex:none;line-height:1.15}
+.play-btn{flex:1;height:52px;border-radius:17px;border:0;background:linear-gradient(135deg,#4fc3f7,#29b6f6);color:#04263c;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;gap:9px}
+.pmeta{display:flex;justify-content:center;gap:34px;margin-top:18px;color:#4fc3f7;font-weight:700;font-size:.83rem}
+.demo-hint{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;margin-top:18px}
+.demo-hint b{color:var(--blue)}
+
+/* ===== interactivity + animation pass ===== */
+button,.btn,.ptile,.frow{-webkit-tap-highlight-color:transparent}
+.btn,.add-btn,.big-btn,.qtile,.vcard,.icon-btn,.sort-chip,.srow,.skip,.play-btn,.chip,.feat,.step,.dev-links a{transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,border-color .25s,background .25s}
+.add-btn:active,.big-btn:active,.qtile:active,.vcard:active,.icon-btn:active,.sort-chip:active,.srow:active,.skip:active,.play-btn:active{transform:scale(.95)}
+.btn{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none;z-index:3}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+/* phone stays still so tap targets never move under the finger */
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.phone.unlocking{animation:unlockPop .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes unlockPop{0%{transform:scale(.97)}45%{transform:scale(1.025)}100%{transform:scale(1)}}
+.hero-bg{animation:glowPulse 6s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.75}50%{opacity:1}}
+.view.on{animation:vin2 .5s cubic-bezier(.22,1,.36,1)}
+@keyframes vin2{from{opacity:0;transform:translateX(26px) scale(.985)}to{opacity:1;transform:none}}
+.view.on .vscroll>*{animation:riseIn .55s cubic-bezier(.22,1,.36,1) both}
+.view.on .vscroll>*:nth-child(2){animation-delay:.05s}.view.on .vscroll>*:nth-child(3){animation-delay:.1s}
+.view.on .vscroll>*:nth-child(4){animation-delay:.15s}.view.on .vscroll>*:nth-child(5){animation-delay:.2s}
+.view.on .vscroll>*:nth-child(6){animation-delay:.25s}.view.on .vscroll>*:nth-child(7){animation-delay:.3s}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.bnav button{transition:color .3s,transform .2s}
+.bnav button:active{transform:scale(.92)}
+.bnav .nic{transition:background .35s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.bnav button.on .nic{transform:scale(1.12);animation:navPop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes navPop{0%{transform:scale(.7)}60%{transform:scale(1.22)}100%{transform:scale(1.12)}}
+.key{position:relative;overflow:hidden}
+.view.lock.err-flash{animation:errFlash .5s}
+@keyframes errFlash{0%,100%{box-shadow:inset 0 0 0 0 rgba(244,68,56,0)}35%{box-shadow:inset 0 0 90px 30px rgba(244,68,56,.45)}}
+.view.lock.fp-pulse .lic{animation:fpPulse .8s ease-out}
+@keyframes fpPulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,.75)}100%{box-shadow:0 0 0 34px rgba(56,189,248,0)}}
+.dots i{transition:.25s cubic-bezier(.34,1.56,.64,1)}
+.star{width:44px;min-height:44px}
+.star.on svg{animation:starPop .45s cubic-bezier(.34,1.8,.64,1)}
+@keyframes starPop{0%{transform:scale(.4) rotate(-30deg)}60%{transform:scale(1.45) rotate(12deg)}100%{transform:scale(1)}}
+.frow{cursor:pointer;transition:transform .3s,opacity .3s,border-color .25s}
+.frow:hover{border-color:rgba(56,189,248,.5)}
+.frow:active{transform:scale(.985)}
+.frow.removing,.ptile.removing{transform:translateX(70px) scale(.92);opacity:0}
+.new-item{animation:popIn .55s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.7) translateY(18px)}to{opacity:1;transform:none}}
+.ptile{cursor:pointer;transition:transform .25s,opacity .3s}
+.ptile:active{transform:scale(.96)}
+.sort-chip{min-height:50px}
+.sort-chip:active{transform:scale(.93)}
+.search{transition:border-color .25s,box-shadow .25s}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,189,248,.25)}
+.seek{height:26px;cursor:pointer;background:transparent}
+.seek::before{content:"";position:absolute;left:0;right:0;top:50%;height:5px;transform:translateY(-50%);border-radius:99px;background:#2a3c61}
+.seek i{top:50%;height:5px;transform:translateY(-50%);transition:width .2s linear}
+.seek b{transition:left .2s linear,transform .2s}
+.seek:active b{transform:translate(-50%,-50%) scale(1.35)}
+.pmeta button{background:none;border:0;color:#4fc3f7;font-weight:700;font-size:.83rem;min-height:44px;padding:8px 10px;border-radius:12px;transition:.25s}
+.pmeta button:active{transform:scale(.92);background:rgba(56,189,248,.15)}
+.pmeta button.on{color:#aee6ff;background:rgba(56,189,248,.18)}
+.demo-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.pin-chip{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border:0;font-weight:800;font-size:.88rem;padding:12px 20px;border-radius:99px;min-height:48px;box-shadow:0 12px 28px -10px rgba(29,111,242,.7);animation:chipGlow 2.4s ease-in-out infinite}
+@keyframes chipGlow{0%,100%{box-shadow:0 12px 28px -10px rgba(29,111,242,.7)}50%{box-shadow:0 12px 34px -6px rgba(56,189,248,.95)}}
+.lock-again-btn{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:800;font-size:.88rem;padding:12px 20px;border-radius:99px;min-height:48px}
+.lock-again-btn:active,.pin-chip:active{transform:scale(.95)}
+#phoneToast{position:absolute;left:16px;right:16px;bottom:96px;z-index:40;background:rgba(10,26,54,.97);border:1px solid rgba(56,189,248,.45);color:#eaf4ff;border-radius:16px;padding:13px 16px;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:10px;transform:translateY(24px);opacity:0;pointer-events:none;transition:.4s cubic-bezier(.22,1,.36,1);box-shadow:0 18px 40px -14px rgba(0,0,0,.7)}
+#phoneToast.show{transform:none;opacity:1;pointer-events:auto}
+#phoneToast span{flex:1}
+#phoneToast button{background:rgba(56,189,248,.2);border:0;color:#7dd3fc;font-weight:800;border-radius:10px;padding:9px 14px;min-height:40px;display:none}
+#phoneToast button.show{display:block}
+#sheetBack{position:absolute;inset:0;background:rgba(2,6,16,.55);z-index:34;opacity:0;pointer-events:none;transition:.35s}
+#sheetBack.show{opacity:1;pointer-events:auto}
+#phoneSheet{position:absolute;left:0;right:0;bottom:0;z-index:35;background:#0d1c38;border-top:1px solid #22355c;border-radius:26px 26px 0 0;padding:14px 22px 30px;display:none;text-align:center}
+#phoneSheet.show{display:block;animation:sheetUp .45s cubic-bezier(.22,1,.36,1)}
+@keyframes sheetUp{from{transform:translateY(105%)}to{transform:none}}
+#phoneSheet::before{content:"";display:block;width:44px;height:5px;border-radius:99px;background:#2a3c61;margin:0 auto 16px}
+#phoneSheet h4{font-family:'Sora';font-size:1.05rem;margin-bottom:6px}
+#phoneSheet p{color:#93a9cf;font-size:.83rem;font-weight:600}
+.enc-bar{height:7px;border-radius:99px;background:#1c2c4c;overflow:hidden;margin:18px 0 6px}
+.enc-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--teal))}
+#phoneSheet.show .enc-bar i{animation:encFill .95s ease forwards}
+@keyframes encFill{to{width:100%}}
+#phoneSheet .sheet-cancel{margin-top:14px;background:none;border:1px solid #2a3c61;color:#c3d4f2;font-weight:800;border-radius:13px;padding:11px 22px;min-height:46px}
+#preview{position:absolute;inset:0;z-index:32;background:rgba(3,8,20,.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:22px}
+#preview.show{display:flex}
+.pv-card{width:100%;background:#0d1c38;border:1px solid #22355c;border-radius:26px;padding:24px 20px;text-align:center;animation:pvIn .45s cubic-bezier(.34,1.4,.64,1)}
+@keyframes pvIn{from{opacity:0;transform:scale(.82) translateY(24px)}to{opacity:1;transform:none}}
+.pv-art{height:170px;border-radius:20px;display:grid;place-items:center;margin-bottom:16px;color:#fff;position:relative;overflow:hidden}
+.pv-play{width:66px;height:66px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#04263c;display:grid;place-items:center;box-shadow:0 16px 34px -10px rgba(0,0,0,.6)}
+.pv-play:active{transform:scale(.92)}
+.pv-prog{position:absolute;left:14px;right:14px;bottom:12px;height:5px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
+.pv-prog i{display:block;height:100%;width:0;background:#fff}
+.pv-card h4{font-family:'Sora';font-size:1rem;word-break:break-word}
+.pv-card p{color:#93a9cf;font-size:.8rem;font-weight:600;margin:5px 0 18px}
+.pv-btns{display:flex;gap:10px}
+.pv-btns button{flex:1;min-height:50px;border-radius:15px;font-weight:800;font-size:.88rem;border:0}
+.pv-export{background:linear-gradient(135deg,#4fc3f7,#29b6f6);color:#04263c}
+.pv-trash{background:rgba(244,68,56,.16);color:#ffb3ab;border:1px solid rgba(244,68,56,.4)!important}
+.pv-close{position:absolute;top:44px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid #2a3c61;background:#0d1c38;color:#eaf4ff;font-size:1.05rem;z-index:2}
+.storage-bar{height:11px;border-radius:99px;background:#1c2c4c;overflow:hidden;margin:8px 0 4px}
+.storage-bar i{display:block;height:100%;border-radius:99px;animation:barGrow 1s cubic-bezier(.22,1,.36,1) both}
+@keyframes barGrow{from{width:0}}
+.trash-actions{display:flex;gap:8px;flex:none}
+.trash-actions button{border:0;border-radius:11px;padding:10px 13px;min-height:44px;font-weight:800;font-size:.76rem}
+.tr-restore{background:rgba(13,179,154,.2);color:#5eead4}
+.tr-delete{background:rgba(244,68,56,.16);color:#ffb3ab}
+.donut svg{animation:donutIn 1.3s cubic-bezier(.22,1,.36,1) both}
+@keyframes donutIn{from{transform:rotate(-200deg) scale(.75);opacity:0}to{transform:rotate(-90deg) scale(1);opacity:1}}
+.mobile-menu{display:none}
+.mobile-menu.open{display:flex;padding:10px 20px 20px;animation:menuIn .45s cubic-bezier(.22,1,.36,1)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.mobile-menu a{transition:background .25s,transform .25s}
+.mobile-menu a:active{background:var(--surface);transform:scale(.98)}
+html.theme-anim body,html.theme-anim .feat,html.theme-anim .panel,html.theme-anim nav,html.theme-anim details,html.theme-anim .btn-ghost,html.theme-anim .chip,html.theme-anim section{transition:background-color .5s,color .5s,border-color .5s}
+details p{animation:faqIn .45s cubic-bezier(.22,1,.36,1)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.stars button.hover-on{color:var(--amber);transform:scale(1.15)}
+.feat:active,.step:active{transform:translateY(-3px) scale(.99)}
+.chip{transition:transform .25s,border-color .25s}
+.chip:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.gal{cursor:grab}
+.gal .phone button{pointer-events:none}
+.gal-ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:4px}
+.gal-arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.15rem;display:grid;place-items:center;transition:.25s}
+.gal-arrow:active{transform:scale(.9);border-color:var(--cyan)}
+.gal-dots{display:flex;gap:8px}
+.gal-dots button{width:11px;height:11px;min-width:11px;border-radius:99px;border:0;background:var(--line);padding:0;transition:.35s}
+.gal-dots button.on{width:30px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.nav-links a{position:relative}
+.nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2.5px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform:scaleX(0);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.nav-links a:hover::after{transform:scaleX(1)}
+@media(max-width:760px){.gal-dots button{min-height:11px}}
+/* compact hero-phone so Quick access + Settings rows are visible without inner scrolling */
+#phone .ahead{margin:4px 0 10px}
+#phone .ahead>div{min-width:0}
+#phone .ahead span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#phone .greet{font-size:1.5rem}
+#phone .gsub{margin:2px 0 12px;font-size:.8rem}
+#phone .prot{padding:13px 15px;margin-bottom:14px;border-radius:19px}
+#phone .prot p{margin-top:8px;font-size:.76rem}
+#phone .pic{width:40px;height:40px}
+#phone .asec{font-size:1.05rem;margin-bottom:9px}
+#phone .two{gap:10px;margin-bottom:14px}
+#phone .vcard{padding:13px;border-radius:17px}
+#phone .vic{width:38px;height:38px;margin-bottom:12px}
+#phone .quick{gap:8px;margin-bottom:14px}
+#phone .qtile{padding:11px 2px 9px;border-radius:15px}
+#phone .ltitle{font-size:1.5rem}
+#phone .lsub{margin:3px 0 12px;font-size:.8rem}
+#phone .srow{padding:12px 13px;margin-bottom:9px;border-radius:17px}
+#phone .sic2{width:42px;height:42px}
+#phone .set-label{margin:14px 2px 8px}
+#phone .tip{padding:12px;margin-bottom:12px}
+#phone .frow{padding:11px 12px;margin-bottom:9px;border-radius:17px}
+#phone .fic{width:46px;height:46px;border-radius:14px}
+#phone .frow b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+#phone .fmeta span{white-space:nowrap}
+#phone .search input{font-size:.78rem}
+#phone .add-btn{padding:12px 14px}
+#phone .big-btn{padding:14px;margin-bottom:12px}
+#phone .srow{gap:11px}
+#phone .smeta{flex:1;min-width:0}
+#phone .prot .prow>div{min-width:0;flex:1}
+
 </style>
 </head>
 <body>
-<div id="stars" aria-hidden="true"><div class="orb one"></div><div class="orb two"></div></div>
-<nav class="navbar">
- <div class="wrap nav-inner">
-  <a class="brand" href="https://heetdevlab.github.io/" aria-label="HeetDevLab home"><span class="brand-mark">&lt;/&gt;</span><span>HeetDevLab<em>.</em></span></a>
-  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
-  <div class="nav-overlay" id="navOverlay"></div>
-  <div class="nav-links" id="navLinks">
-   <a href="https://heetdevlab.github.io/">Home</a><a href="https://heetdevlab.github.io/Sentinex/">Sentinex</a><a href="https://heetdevlab.github.io/Blog/">Blog</a><a href="https://heetdevlab.github.io/WebTools/">WebTools</a><a href="https://heetdevlab.github.io/portfolio/">Portfolio</a><a class="nav-cta" href="#development">Project status ↗</a>
-  </div>
- </div>
+<div id="progress" aria-hidden="true"></div>
+<nav><div class="wrap nav-in">
+<a class="brand" href="#top"><span class="bic" data-ic="26"></span><span>Sentinex Vault<small>HeetDevLab</small></span></a>
+<div class="nav-links"><a href="#features">Features</a><a href="#screens">Screens</a><a href="#how">How it works</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="#review">Review</a></div>
+<button class="theme-btn" id="themeBtn" aria-label="Toggle dark and light theme"><span class="knob" id="themeKnob">🌙</span></button>
+<a class="btn btn-primary nav-cta" href="Sentinex-Vault.apk" download>Download APK</a>
+<button class="burger" id="burger" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<div class="mobile-menu" id="mobileMenu"><a href="#features">Features</a><a href="#screens">Screens</a><a href="#how">How it works</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="#review">Review</a><a href="Sentinex-Vault.apk" download>Download APK</a></div>
 </nav>
-<main>
-<section class="wrap hero">
- <div class="hero-content">
-  <div class="eyebrow"><span class="status-dot"></span> Android app · APK available</div>
-  <h1><span class="gradient-text">Your private space.</span><br>Protected.</h1>
-  <p class="hero-copy"><strong>Sentinex Vault</strong> is an Android app by HeetDevLab. You can download the current APK directly from this page. This is a direct APK download, not a Play Store listing; review the installation note below before installing.</p>
-  <div class="hero-actions"><a class="btn btn-primary" href="Sentinex-Vault.apk" download>⬇ Download APK <span>↗</span></a><a class="btn btn-secondary" href="#development">Installation & details ↓</a><a class="btn btn-secondary" href="https://heetdevlab.github.io/">Meet HeetDevLab ↗</a></div>
-  <div class="hero-note"><span>◈ Android APK</span><span>◈ Direct download</span><span>◈ By HeetDevLab</span></div>
- </div>
- <div class="hero-art" aria-label="Sentinex Vault shield and lock icon">
-  <div class="halo"></div>
-  <div class="app-icon">
-   <svg viewBox="0 0 240 270" role="img" aria-label="Sentinex Vault shield lock">
-    <defs><linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37e9f4"/><stop offset="1" stop-color="#1685e8"/></linearGradient><linearGradient id="lock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14223a"/><stop offset="1" stop-color="#071225"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-    <path d="M120 8 218 43 211 137Q202 211 120 258 38 211 29 137L22 43Z" fill="#0b1930" opacity=".95"/>
-    <path d="M120 18 202 48 196 133Q189 194 120 237 51 194 44 133L38 48Z" fill="url(#shield)" filter="url(#glow)"/>
-    <path d="M120 35 182 58 177 128Q171 175 120 207 69 175 63 128L58 58Z" fill="#06162b" opacity=".2"/>
-    <path d="M88 107V88a32 32 0 0 1 64 0v19h-17V88a15 15 0 0 0-30 0v19Z" fill="#08172d"/>
-    <rect x="71" y="103" width="98" height="85" rx="13" fill="url(#lock)" stroke="#102c4b" stroke-width="3"/>
-    <circle cx="120" cy="137" r="9" fill="#2ce4f1"/><path d="M116 144h8l5 18h-18Z" fill="#2ce4f1"/>
-    <path d="M81 197 120 219 159 197" fill="none" stroke="#a3faff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
-   </svg>
-  </div>
-  <div class="floating-chip chip-a">🔐 <b>Privacy-minded</b></div><div class="floating-chip chip-b">◉ <b>Android project</b></div>
- </div>
-</section>
-<div class="trust-strip"><div class="wrap trust-inner"><div class="trust-item"><i>🛡️</i><span>Built under the HeetDevLab brand</span></div><div class="trust-item"><i>📱</i><span>Designed for Android</span></div><div class="trust-item"><i>✨</i><span>Careful, transparent development</span></div></div></div>
-<section class="section" id="features"><div class="wrap">
- <div class="section-head reveal"><div class="kicker">Project direction</div><h2>Designed around <span class="gradient-text">personal privacy.</span></h2><p>These are the intended areas of the project, not a claim that every feature is already implemented or publicly available.</p></div>
- <div class="grid">
-  <article class="feature-card reveal"><div class="feature-icon">🔐</div><h3>Private Vault</h3><p>A dedicated private-space experience for personal content.</p></article>
-  <article class="feature-card reveal delay-1"><div class="feature-icon">📁</div><h3>Personal Files</h3><p>File storage is a core direction of the Sentinex Vault project.</p></article>
-  <article class="feature-card reveal delay-2"><div class="feature-icon">🖼️</div><h3>Media Privacy</h3><p>A privacy-oriented approach to personal photos and videos.</p></article>
-  <article class="feature-card reveal delay-3"><div class="feature-icon">📲</div><h3>Android Experience</h3><p>A mobile-first interface built with Android users in mind.</p></article>
- </div>
+<header class="hero" id="top"><div class="hero-bg"></div><div class="wrap hero-grid">
+<div class="rv in">
+<span class="live-pill"><i></i>LOCAL-ONLY · NOTHING UPLOADED</span>
+<div class="app-id"><span class="big-ic" data-ic="48"></span><div><h2>Sentinex Vault</h2><p>Your private space, protected</p></div></div>
+<h1>Your private files, <span class="grad">encrypted on your phone.</span></h1>
+<p class="sub">Photos, videos, documents and audio — locked inside a PIN + biometric vault and AES-GCM encrypted locally on your device. No cloud, no account, nothing ever uploaded.</p>
+<div class="hero-ctas">
+<a class="btn btn-primary" href="Sentinex-Vault.apk" download><span data-icon="download"></span>Download APK</a>
+<a class="btn btn-ghost" href="#screens">See the app</a>
+</div>
+<p class="apk-note">Direct APK download — Sentinex Vault is not a Play Store listing.</p>
+<div class="chips">
+<span class="chip"><span data-icon="check"></span>AES-GCM encrypted</span>
+<span class="chip"><span data-icon="check"></span>100% local</span>
+<span class="chip"><span data-icon="check"></span>No cloud</span>
+<span class="chip"><span data-icon="check"></span>PIN + biometric</span>
+</div>
+</div>
+<div>
+<div class="stage"><div class="orbit"></div>
+<div class="phone" id="phone"><div class="screen">
+<div class="punch"></div>
+<div class="statusbar"><span id="clock">5:41</span><span class="sic"><svg width="15" height="11" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" opacity=".45"/></svg><svg width="22" height="11" viewBox="0 0 25 12"><rect x=".5" y=".5" width="20" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="13" height="8" rx="2" fill="currentColor"/><path d="M23 4v4a2.2 2.2 0 0 0 0-4z" fill="currentColor" opacity=".5"/></svg></span></div>
+
+<!-- LOCK -->
+<div class="view lock on" id="v-lock">
+<span class="lic" data-ic="40"></span>
+<h3>Sentinex Vault</h3><p class="lp">Enter your PIN to open your vault</p>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+<p class="pin-msg" id="pinMsg">Demo PIN is 2580 — try it</p>
+<div class="keypad" id="keypad"></div>
+</div>
+
+<!-- HOME -->
+<div class="view" id="v-home"><div class="vscroll">
+<div class="ahead"><span class="aic" data-ic="26"></span><div><b>Sentinex Vault</b><span>Your private space, protected</span></div><span class="pill">LOCAL</span></div>
+<div class="greet" id="greet">Good evening</div>
+<p class="gsub">Your private space, made simple.</p>
+<div class="prot"><div class="prow"><span class="pic" data-icon="shield"></span><div><small>Protection status</small><b>Encrypted on this device</b></div></div>
+<p>Imported files are AES-GCM encrypted locally. Nothing is uploaded.</p></div>
+<h4 class="asec">Your vault</h4>
+<div class="two">
+<button class="vcard" data-go="files"><span class="vic" data-icon="doc"></span><b>Files &amp; docs</b></button>
+<button class="vcard" data-go="settings"><span class="vic" data-icon="id"></span><b>Local only</b></button>
+</div>
+<h4 class="asec">Quick access</h4>
+<div class="quick">
+<button class="qtile" data-go="albums"><span data-icon="image"></span>Albums</button>
+<button class="qtile" data-go="videos"><span data-icon="video"></span>Videos</button>
+<button class="qtile" data-go="files"><span data-icon="doc"></span>Files</button>
+<button class="qtile" data-go="audio"><span data-icon="music"></span>Audio</button>
+</div>
+<div class="ov">
+<div class="orow"><div><b>Vault overview</b><div class="osub">Your private library, at a glance</div></div><span class="pill">ON DEVICE</span></div>
+<div class="donut-wrap">
+<div class="donut"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="#22355c" stroke-width="13"/><circle cx="52" cy="52" r="44" fill="none" stroke="#38bdf8" stroke-width="13" stroke-dasharray="92.2 276.5" stroke-linecap="round"/><circle cx="52" cy="52" r="44" fill="none" stroke="#7dd3fc" stroke-width="13" stroke-dasharray="46.1 276.5" stroke-dashoffset="-92.2" stroke-linecap="round"/><circle cx="52" cy="52" r="44" fill="none" stroke="#0db3c9" stroke-width="13" stroke-dasharray="69.1 276.5" stroke-dashoffset="-138.3" stroke-linecap="round"/><circle cx="52" cy="52" r="44" fill="none" stroke="#64748b" stroke-width="13" stroke-dasharray="69.1 276.5" stroke-dashoffset="-207.4" stroke-linecap="round"/></svg><div class="dc"><div><b id="totalItems">12</b><br><span>items</span></div></div></div>
+<div class="legend">
+<div><i style="background:#38bdf8"></i>Albums<b id="cntAlbums">4</b></div>
+<div><i style="background:#7dd3fc"></i>Videos<b id="cntVideos">2</b></div>
+<div><i style="background:#0db3c9"></i>Documents<b id="cntFiles">3</b></div>
+<div><i style="background:#64748b"></i>Audio<b id="cntAudio">3</b></div>
+</div></div>
+<div class="ofoot" id="ofoot">12 items · 128 MB used in your vault</div>
+</div></div></div>
+
+<!-- ALBUMS -->
+<div class="view" id="v-albums"><div class="vscroll">
+<div class="trow"><div><div class="ltitle">Albums</div><p class="lsub">Private images, encrypted on this device</p></div><button class="add-btn" type="button">+ Add photos</button></div>
+<div class="tip"><span class="tic">i</span><span>Tip: Tap a photo to preview it. Long-press a photo to move it to Trash.</span></div>
+<div class="pgrid" id="pgrid"></div>
+</div></div>
+
+<!-- FILES -->
+<div class="view" id="v-files"><div class="vscroll">
+<div class="trow"><div><div class="ltitle">Files &amp; documents</div><p class="lsub">Private documents and important files · 3 items secured</p></div><button class="icon-btn" type="button" aria-label="Trash"><span data-icon="trash"></span></button></div>
+<button class="big-btn" type="button">+&nbsp; Import files</button>
+<div class="search-row"><label class="search"><input type="search" placeholder="Search name or file type..." data-filter="filesList" aria-label="Search files"></label><button class="sort-chip" type="button">Newest</button></div>
+<div id="filesList"></div><p class="empty">No files match your search.</p>
+</div></div>
+
+<!-- VIDEOS -->
+<div class="view" id="v-videos"><div class="vscroll">
+<div class="trow" style="margin-bottom:14px"><button class="icon-btn back" data-go="home" aria-label="Back"><span data-icon="back"></span></button><button class="icon-btn" type="button" aria-label="Trash"><span data-icon="trash"></span></button></div>
+<div class="ltitle">Videos</div><p class="lsub">Private clips, encrypted on this device · 2 items secured</p>
+<button class="big-btn" type="button">+&nbsp; Import videos</button>
+<div class="search-row"><label class="search"><input type="search" placeholder="Search name or file type..." data-filter="videosList" aria-label="Search videos"></label><button class="sort-chip" type="button">Newest</button></div>
+<div id="videosList"></div><p class="empty">No videos match your search.</p>
+</div></div>
+
+<!-- AUDIO -->
+<div class="view" id="v-audio"><div class="vscroll">
+<div class="trow" style="margin-bottom:14px"><button class="icon-btn back" data-go="home" aria-label="Back"><span data-icon="back"></span></button><button class="icon-btn" type="button" aria-label="Trash"><span data-icon="trash"></span></button></div>
+<div class="ltitle">Audio</div><p class="lsub">Private recordings, encrypted on this device · 3 items secured</p>
+<button class="big-btn" type="button">+&nbsp; Import audio</button>
+<div class="search-row"><label class="search"><input type="search" placeholder="Search name or file type..." data-filter="audioList" aria-label="Search audio"></label><button class="sort-chip" type="button">Newest</button></div>
+<div id="audioList"></div><p class="empty">No audio matches your search.</p>
+</div></div>
+
+<!-- PLAYER -->
+<div class="view" id="v-player"><div class="vscroll nonav">
+<div class="trow"><button class="icon-btn back" data-go="audio" aria-label="Back"><span data-icon="back"></span></button><div style="min-width:0"><b style="font-family:Sora;font-size:.98rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="playerTitle">Morning-voice-note.mp3</b><span style="color:#93a9cf;font-size:.76rem;font-weight:600" id="playerMeta">1.7 MB · audio/mpeg</span></div></div>
+<div class="player-card">
+<div class="art" id="art"><span class="ain" data-icon="musicBig"></span></div>
+<p class="ready" id="readyTxt">Ready to play</p>
+<div class="seek"><i id="seekFill"></i><b id="seekDot"></b></div>
+<div class="times"><span id="curT">0:00</span><span>1:47</span></div>
+<div class="pcontrols">
+<button class="skip" id="skipBack" type="button">-10<br><small>sec</small></button>
+<button class="play-btn" id="playBtn" type="button"><span data-icon="play"></span><span id="playLbl">Play audio</span></button>
+<button class="skip" id="skipFwd" type="button">+10<br><small>sec</small></button>
+</div>
+<div class="pmeta"><button type="button" id="speedBtn">Speed 1.0×</button><button type="button" id="repeatBtn">Repeat off</button></div>
+</div>
+<button class="big-btn export-btn" type="button" style="margin-top:16px"><span data-icon="docSm"></span>&nbsp; Export a copy</button>
+</div></div>
+
+<!-- SETTINGS -->
+<div class="view" id="v-settings"><div class="vscroll">
+<div class="ltitle">Settings</div><p class="lsub">Make Sentinex feel like yours</p>
+<div class="prot" style="margin-bottom:6px"><div class="prow"><span class="pic" data-icon="shield"></span><div><b style="font-size:.98rem">Your privacy, your control</b><p style="margin-top:5px">Keep your PIN private and use biometric unlock for a quicker, secure entry.</p></div></div></div>
+<div class="set-label">PRIVACY &amp; SECURITY</div>
+<button class="srow" type="button" data-go="pinsec"><span class="sic2" data-icon="lock"></span><span class="smeta"><b>PIN &amp; security</b><span>Change PIN and auto-lock options</span></span><span class="fchev" data-icon="chev"></span></button>
+<div class="srow"><span class="sic2" data-icon="finger"></span><span class="smeta"><b>Biometric unlock</b><span id="bioTxt">On — the system biometric prompt appears when you open the locked vault. PIN remains available.</span></span><button class="tgl on" id="bioTgl" type="button" aria-label="Toggle biometric unlock" aria-pressed="true"><i></i></button></div>
+<div class="set-label">VAULT &amp; STORAGE</div>
+<button class="srow" type="button" data-go="storage"><span class="sic2" data-icon="db"></span><span class="smeta"><b>Storage manager</b><span>See how much space your secured files use</span></span><span class="fchev" data-icon="chev"></span></button>
+<button class="srow" type="button" data-go="trash"><span class="sic2" data-icon="trash"></span><span class="smeta"><b>Trash</b><span>Restore or permanently delete items</span></span><span class="fchev" data-icon="chev"></span></button>
+<div class="set-label">PERSONALIZATION</div>
+<button class="srow" type="button" id="lockNow"><span class="sic2" data-icon="lock"></span><span class="smeta"><b>Lock vault now</b><span>Back to the PIN screen, like closing the app</span></span><span class="fchev" data-icon="chev"></span></button>
+</div></div>
+
+
+<!-- TRASH -->
+<div class="view" id="v-trash"><div class="vscroll">
+<div class="trow" style="margin-bottom:14px"><button class="icon-btn back" data-go="settings" aria-label="Back"><span data-icon="back"></span></button></div>
+<div class="ltitle">Trash</div><p class="lsub">Restore items back to your vault, or delete them permanently.</p>
+<div id="trashList"></div>
+<p class="empty" id="trashEmpty" style="display:block">🗑️ Trash is empty.<br>Deleted items will appear here.</p>
+</div></div>
+
+<!-- STORAGE -->
+<div class="view" id="v-storage"><div class="vscroll">
+<div class="trow" style="margin-bottom:14px"><button class="icon-btn back" data-go="settings" aria-label="Back"><span data-icon="back"></span></button></div>
+<div class="ltitle">Storage manager</div><p class="lsub" id="storageSub">128 MB used in your vault · all on this device</p>
+<div class="ov">
+<div class="orow"><div><b>Vault breakdown</b><div class="osub">Encrypted space by type</div></div><span class="pill">ON DEVICE</span></div>
+<div style="margin-top:18px;font-size:.82rem;font-weight:700;color:#c3d4f2">Albums<span style="float:right;color:#fff" id="stAlbums">18 MB</span><div class="storage-bar"><i style="width:14%;background:#38bdf8"></i></div></div>
+<div style="margin-top:14px;font-size:.82rem;font-weight:700;color:#c3d4f2">Videos<span style="float:right;color:#fff" id="stVideos">72 MB</span><div class="storage-bar"><i style="width:56%;background:#7dd3fc"></i></div></div>
+<div style="margin-top:14px;font-size:.82rem;font-weight:700;color:#c3d4f2">Documents<span style="float:right;color:#fff" id="stFiles">7 MB</span><div class="storage-bar"><i style="width:6%;background:#0db3c9"></i></div></div>
+<div style="margin-top:14px;font-size:.82rem;font-weight:700;color:#c3d4f2">Audio<span style="float:right;color:#fff" id="stAudio">31 MB</span><div class="storage-bar"><i style="width:24%;background:#64748b"></i></div></div>
+<div class="ofoot" style="margin-top:16px">Nothing is uploaded — this space lives only on your phone.</div>
+</div>
+</div></div>
+
+<!-- PIN & SECURITY -->
+<div class="view" id="v-pinsec"><div class="vscroll">
+<div class="trow" style="margin-bottom:14px"><button class="icon-btn back" data-go="settings" aria-label="Back"><span data-icon="back"></span></button></div>
+<div class="ltitle">PIN &amp; security</div><p class="lsub">Your PIN never leaves this device.</p>
+<button class="srow" type="button" id="changePinBtn"><span class="sic2" data-icon="lock"></span><span class="smeta"><b>Change PIN</b><span>Set a new 4-digit vault PIN</span></span><span class="fchev" data-icon="chev"></span></button>
+<div class="srow"><span class="sic2" data-icon="shield"></span><span class="smeta"><b>Auto-lock</b><span id="autoLockTxt">On — vault locks when you leave the app</span></span><button class="tgl on" id="autoLockTgl" type="button" aria-label="Toggle auto-lock" aria-pressed="true"><i></i></button></div>
+<button class="srow lock-again" type="button"><span class="sic2" data-icon="finger"></span><span class="smeta"><b>Lock vault now</b><span>Try the PIN screen again</span></span><span class="fchev" data-icon="chev"></span></button>
+</div></div>
+
+<div id="preview" role="dialog" aria-label="Item preview">
+<button class="pv-close" id="pvClose" type="button" aria-label="Close preview">✕</button>
+<div class="pv-card">
+<div class="pv-art" id="pvArt"><button class="pv-play" id="pvPlay" type="button" aria-label="Play preview">▶</button><div class="pv-prog"><i id="pvProg"></i></div></div>
+<h4 id="pvTitle">Item</h4><p id="pvMeta"></p>
+<div class="pv-btns"><button class="pv-export" id="pvExport" type="button">Export a copy</button><button class="pv-trash" id="pvTrash" type="button">Move to Trash</button></div>
+</div></div>
+<div id="sheetBack"></div>
+<div id="phoneSheet" role="dialog" aria-label="Import">
+<h4 id="sheetTitle">Importing…</h4>
+<p id="sheetText">Demo — in the real app this opens your file picker. Encrypting with AES-GCM…</p>
+<div class="enc-bar"><i></i></div>
+<button class="sheet-cancel" id="sheetCancel" type="button">Cancel</button>
+</div>
+<div id="phoneToast" role="status"><span id="toastTxt"></span><button id="toastUndo" type="button">Undo</button></div>
+
+<div class="bnav" id="bnav" style="display:none">
+<button data-go="home" class="on"><span class="nic" data-icon="home"></span>Home</button>
+<button data-go="albums"><span class="nic" data-icon="image"></span>Albums</button>
+<button data-go="files"><span class="nic" data-icon="doc"></span>Files</button>
+<button data-go="settings"><span class="nic" data-icon="gear"></span>Settings</button>
+</div>
+<div class="gesture"></div>
+</div></div></div>
+<div class="demo-actions"><button class="pin-chip" id="tryPin" type="button">🔓 Try PIN 2580 — tap to unlock</button><button class="lock-again-btn lock-again" type="button">🔒 Lock again</button></div><p class="demo-hint">Live demo — every button works. Unlock, then tap around the real app screens.</p>
+</div>
+</div></header>
+<style>
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.feat:hover{transform:translateY(-5px);border-color:var(--cyan);box-shadow:var(--shadow)}
+.feat .fic2{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px;color:#fff}
+.feat h3{font-size:1.12rem;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:.95rem}
+@media(max-width:920px){.feat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.feat-grid{grid-template-columns:1fr}}
+.alt{background:var(--surface)}
+.gal{display:flex;gap:20px;overflow-x:auto;padding:8px 4px 22px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gitem{flex:0 0 auto;scroll-snap-align:center;text-align:center}
+.gitem .phone{width:252px;border-radius:40px;padding:7px}
+.mini .bnav button{font-size:.6rem}.mini .nic{width:42px;height:24px}
+.mini .ahead{gap:8px}.mini .aic{width:36px;height:36px}.mini .ahead b{font-size:.86rem;white-space:nowrap}.mini .ahead span{font-size:.64rem;white-space:nowrap}.mini .pill{font-size:.58rem;padding:5px 8px}
+.mini .fmeta span{white-space:nowrap;font-size:.68rem}.mini .play-open{display:none}.mini .prot b{font-size:.92rem}.mini .prot p{font-size:.72rem}.mini .qtile{font-size:.66rem;padding:12px 2px 10px}
+.gitem .screen{border-radius:32px}
+.gitem figcaption{margin-top:14px;font-weight:800;font-family:'Sora';font-size:.95rem}
+.gitem figcaption span{display:block;font-family:'Manrope';font-weight:600;color:var(--muted);font-size:.82rem;margin-top:2px}
+.gal-hint{text-align:center;color:var(--muted);font-weight:700;font-size:.85rem}
+.mini{padding:32px 15px 88px;text-align:left;flex:1;overflow:hidden}
+.mini .prot{padding:13px;margin-bottom:13px}.mini .gsub{margin-bottom:12px;font-size:.78rem}.mini .ahead{margin-bottom:10px}
+.mini .greet{font-size:1.28rem}.mini .asec{margin-bottom:9px}.mini .quick{gap:7px}.mini .ptile{aspect-ratio:3/3.4}.mini .tip{padding:12px;font-size:.74rem;margin-bottom:12px}.mini .pgrid{gap:9px}
+.gitem figcaption{margin-top:16px}.gal{padding-bottom:26px}
+.mini .ltitle{font-size:1.35rem}.mini .lsub{font-size:.72rem}
+.mini .greet{font-size:1.4rem}.mini .asec{font-size:.98rem}
+.mini .frow{padding:10px 11px;border-radius:16px;gap:9px}.mini .fic{width:38px;height:38px;border-radius:12px;font-size:.66rem}.mini .star{width:28px}.mini .frow b{font-size:.76rem}.mini .fchev{display:none}
+.mini .big-btn{padding:12px;font-size:.82rem;border-radius:14px}
+.mini .srow{padding:12px;border-radius:16px}.mini .sic2{width:40px;height:40px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:st}
+.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;position:relative;overflow:hidden}
+.step::before{counter-increment:st;content:"0" counter(st);position:absolute;top:14px;right:20px;font-family:'Sora';font-weight:800;font-size:2.6rem;color:var(--surface);-webkit-text-stroke:1.5px var(--line)}
+.step .fic2{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px;color:#fff;position:relative}
+.step h3{font-size:1.12rem;margin-bottom:8px;position:relative}
+.step p{color:var(--muted);font-size:.95rem;position:relative}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.install-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+@media(max-width:860px){.install-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px}
+.panel h3{font-size:1.25rem;margin-bottom:16px}
+.olist{list-style:none;counter-reset:ol;display:flex;flex-direction:column;gap:15px}
+.olist li{display:flex;gap:14px;color:var(--muted);font-weight:600;font-size:.96rem}
+.olist li::before{counter-increment:ol;content:counter(ol);flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-family:'Sora';font-weight:800;font-size:.85rem;display:grid;place-items:center;margin-top:1px}
+.olist b{color:var(--ink)}
+.warn{background:linear-gradient(140deg,rgba(245,166,35,.14),rgba(245,166,35,.05));border:1px solid rgba(245,166,35,.45)}
+.warn p{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.warn b{color:var(--ink)}
+.faq-list{display:flex;flex-direction:column;gap:12px;max-width:820px;margin-inline:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 24px;transition:border-color .3s}
+details[open]{border-color:var(--cyan)}
+summary{font-family:'Sora';font-weight:700;font-size:1.02rem;padding:18px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--cyan);transition:transform .35s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 0 20px;font-size:.96rem}
+.review-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
+@media(max-width:860px){.review-grid{grid-template-columns:1fr}}
+.stars{display:flex;gap:6px;margin:6px 0 4px}
+.stars button{background:none;border:0;font-size:2.1rem;line-height:1;color:var(--line);padding:6px 3px;min-width:44px;min-height:48px;transition:transform .2s,color .2s}
+.stars button:hover{transform:scale(1.18)}
+.stars button.on{color:var(--amber)}
+.rating-lbl{font-weight:800;color:var(--muted);min-height:26px}
+textarea,input[type="text"],input[type="email"]{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px 17px;font:inherit;color:var(--ink);outline:0;transition:border-color .3s}
+textarea:focus,input:focus{border-color:var(--cyan)}
+.flabel{display:block;font-weight:800;font-size:.88rem;margin:18px 0 8px}
+.dev-card{display:flex;gap:20px;align-items:center;background:linear-gradient(140deg,#0b2a5e,#071a3f);border-radius:28px;padding:34px;color:#eaf2ff;flex-wrap:wrap}
+.dev-card .big-ic{width:72px;height:72px}
+.dev-card h3{font-size:1.4rem}
+.dev-card p{color:#a9c2ec;font-weight:600;max-width:520px}
+.dev-links{margin-left:auto;display:flex;flex-direction:column;gap:10px}
+.dev-links a{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:13px;padding:11px 18px;font-weight:800;font-size:.9rem;min-height:46px;transition:.25s}
+.dev-links a:hover{background:rgba(56,189,248,.25)}
+footer{border-top:1px solid var(--line);padding:44px 0 110px}
+.foot{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.foot p{color:var(--muted);font-weight:600;font-size:.9rem}
+.foot-links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.foot-links a{padding:10px 13px;border-radius:11px;font-weight:700;font-size:.9rem;color:var(--muted);min-height:44px;display:flex;align-items:center}
+.foot-links a:hover{color:var(--ink);background:var(--surface)}
+.sticky-bar{position:fixed;left:14px;right:14px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;display:none;align-items:center;gap:13px;background:var(--nav);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;padding:11px 12px 11px 16px;box-shadow:var(--shadow);transform:translateY(140%);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.sticky-bar.show{transform:none}
+.sticky-bar b{font-family:'Sora';font-size:.95rem;display:block;line-height:1.2}
+.sticky-bar span{color:var(--muted);font-size:.76rem;font-weight:700}
+.sticky-bar .btn{margin-left:auto;min-height:48px;padding:11px 20px;border-radius:14px;flex:none}
+@media(max-width:760px){.sticky-bar{display:flex}}
+</style>
+
+<section id="features"><div class="wrap">
+<div class="sec-head center rv"><span class="eyebrow">Why Sentinex Vault</span><h2>Private by design, <span class="grad">not by promise</span></h2><p>Everything happens on your phone. There is no server to trust, no account to create and no cloud copy of your files.</p></div>
+<div class="feat-grid">
+<article class="feat rv"><span class="fic2" style="background:linear-gradient(135deg,#1d6ff2,#38bdf8)" data-icon="shieldW"></span><h3>AES-GCM on-device encryption</h3><p>Every imported file is encrypted locally with AES-GCM before it rests in your vault — protected even if someone gets into your phone's storage.</p></article>
+<article class="feat rv" style="--d:.08s"><span class="fic2" style="background:linear-gradient(135deg,#7c5cff,#38bdf8)" data-icon="imageW"></span><h3>Albums, Videos, Files &amp; Audio</h3><p>One vault for everything private: photo albums with preview, a video library, documents with search, and an audio player with speed and repeat controls.</p></article>
+<article class="feat rv" style="--d:.16s"><span class="fic2" style="background:linear-gradient(135deg,#0db39a,#38bdf8)" data-icon="fingerW"></span><h3>PIN + biometric unlock</h3><p>Open your vault with your PIN, or faster with fingerprint / face unlock through Android's system biometric prompt. Your PIN always stays available.</p></article>
+<article class="feat rv"><span class="fic2" style="background:linear-gradient(135deg,#f5a623,#f04438)" data-icon="trashW"></span><h3>Trash with restore</h3><p>Deleted something by mistake? Items move to Trash first, where you can restore them or delete them permanently when you're sure.</p></article>
+<article class="feat rv" style="--d:.08s"><span class="fic2" style="background:linear-gradient(135deg,#0ea5e9,#0db39a)" data-icon="dbW"></span><h3>Storage overview</h3><p>A clear vault overview and storage manager show exactly how many items you have secured and how much space they use — all on device.</p></article>
+<article class="feat rv" style="--d:.16s"><span class="fic2" style="background:linear-gradient(135deg,#0f4fd0,#7c5cff)" data-icon="cloudOffW"></span><h3>Nothing uploaded, ever</h3><p>Imported files are encrypted locally and stay local. No cloud sync, no tracking account, no copy of your private life on someone else's server.</p></article>
+</div></div></section>
+
+<section id="screens" class="alt"><div class="wrap">
+<div class="sec-head center rv"><span class="eyebrow">Inside the app</span><h2>Real screens, <span class="grad">real design</span></h2><p>The same dark, calm interface from the app itself — Home, Albums, Files, Videos, Audio and Settings.</p></div>
+<div class="gal rv" id="gallery"></div>
+<div class="gal-ctrl"><button class="gal-arrow" id="galPrev" type="button" aria-label="Previous screen">‹</button><div class="gal-dots" id="galDots"></div><button class="gal-arrow" id="galNext" type="button" aria-label="Next screen">›</button></div><p class="gal-hint">Swipe or use the arrows to explore all screens</p>
 </div></section>
-<section class="section" id="development" style="padding-top:0"><div class="wrap">
- <div class="status-panel reveal"><div><span class="status-label"><span class="status-dot"></span> CURRENT DOWNLOAD</span><h2>APK available.</h2><p>The current Android APK is available for direct download. It is hosted with this website, rather than through Google Play. Check that the file source is trusted and review the app permissions before installing.</p><div class="hero-actions"><a class="btn btn-primary" href="Sentinex-Vault.apk" download>⬇ Download Sentinex Vault APK</a></div></div><div class="status-points"><div class="status-point">📦 Package<span>Direct APK file</span></div><div class="status-point">⬇️ Download<span>Available on this page</span></div><div class="status-point">📱 Platform<span>Android</span></div><div class="status-point">👨‍💻 Developer<span>HeetDevLab</span></div></div></div>
-</div></section>
-<section class="section" id="about" style="padding-top:0"><div class="wrap">
- <div class="section-head reveal"><div class="kicker">About the project</div><h2>Built independently. <span class="gradient-text">Shared honestly.</span></h2><p>Sentinex Vault is part of the growing collection of projects from HeetDevLab.</p></div>
- <div class="about-grid"><div class="info-panel reveal"><h3>📲 How to install</h3><ol><li>Tap <strong>Download Sentinex Vault APK</strong>.</li><li>Open the downloaded APK from your Downloads folder.</li><li>If Android asks, allow installation from this source in Settings, then return to the installer.</li><li>Review the requested permissions and install only if you trust the file.</li></ol></div><div class="info-panel reveal delay-1"><h3>⚠️ Before installing</h3><p>This is a direct APK download and is not a Google Play Store installation. Android may display a warning when installing apps from outside the Play Store. Keep Play Protect enabled, review permissions, and install only if you trust the source. The APK is distributed as provided by the developer.</p></div></div>
-</div></section>
-<section class="section" id="faq" style="padding-top:0"><div class="wrap"><div class="section-head reveal"><div class="kicker">Quick answers</div><h2>Frequently asked questions</h2></div>
- <div class="faq reveal">
-  <div class="faq-item"><button class="faq-question" aria-expanded="false">Can I download Sentinex Vault now?<span>+</span></button><div class="faq-answer"><div>Yes. Use the Download APK button on this page to download the current APK directly. It is not a Play Store listing.</div></div></div>
-  <div class="faq-item"><button class="faq-question" aria-expanded="false">Which devices will it support?<span>+</span></button><div class="faq-answer"><div>Sentinex Vault is being developed for Android. The final supported Android versions and device compatibility will be confirmed with the release information.</div></div></div>
-  <div class="faq-item"><button class="faq-question" aria-expanded="false">Where can I follow HeetDevLab projects?<span>+</span></button><div class="faq-answer"><div>Visit the HeetDevLab website to explore the existing projects, WebTools, blog, and portfolio.</div></div></div>
- </div>
-</div></section>
-<section class="cta"><div class="wrap"><div class="cta-box reveal"><div class="kicker">From HeetDevLab</div><h2>Useful software, built independently.</h2><p>Explore the wider HeetDevLab project collection while Sentinex Vault continues its development.</p><a class="btn btn-primary" href="https://heetdevlab.github.io/">Visit HeetDevLab ↗</a></div></div></section>
-</main>
-<footer class="footer"><div class="wrap footer-inner"><div>© <span id="year">2026</span> <strong>HeetDevLab</strong> · Sentinex Vault project page</div><div class="footer-links"><a href="https://heetdevlab.github.io/">Home</a><a href="https://heetdevlab.github.io/Sentinex/">Sentinex</a><a href="https://heetdevlab.github.io/Blog/">Blog</a><a href="https://youtube.com/@heetplayscode" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></div></footer>
+
+<section id="how"><div class="wrap">
+<div class="sec-head center rv"><span class="eyebrow">How it works</span><h2>Three steps to a <span class="grad">private vault</span></h2></div>
+<div class="steps">
+<article class="step rv"><span class="fic2" style="background:linear-gradient(135deg,#1d6ff2,#38bdf8)" data-icon="downloadW"></span><h3>Import your files</h3><p>Pick photos, videos, documents or audio from your phone and bring them into Sentinex Vault with one tap.</p></article>
+<article class="step rv" style="--d:.08s"><span class="fic2" style="background:linear-gradient(135deg,#7c5cff,#38bdf8)" data-icon="lockW"></span><h3>Encrypted on device</h3><p>Files are AES-GCM encrypted locally the moment they enter the vault. Nothing is uploaded anywhere.</p></article>
+<article class="step rv" style="--d:.16s"><span class="fic2" style="background:linear-gradient(135deg,#0db39a,#38bdf8)" data-icon="fingerW"></span><h3>Open only with your PIN</h3><p>Your vault opens only for you — with your PIN or biometric unlock. Everyone else sees a locked door.</p></article>
+</div></div></section>
+
+<section id="install" class="alt"><div class="wrap">
+<div class="sec-head rv"><span class="eyebrow">Install</span><h2>Install in <span class="grad">under a minute</span></h2><p>Sentinex Vault is shared as a direct APK download from HeetDevLab — it is not listed on the Play Store.</p></div>
+<div class="install-grid">
+<div class="panel rv"><h3>Installation steps</h3>
+<ol class="olist">
+<li><span>Tap <b>Download APK</b> on this page and save <b>Sentinex-Vault.apk</b> to your phone.</span></li>
+<li><span>Open the downloaded file from your notifications or Downloads folder.</span></li>
+<li><span>If Android asks, allow <b>“Install unknown apps”</b> for your browser or file manager — this is normal for direct APK installs.</span></li>
+<li><span>Tap <b>Install</b>, then open Sentinex Vault and set your PIN.</span></li>
+<li><span>Turn on <b>Biometric unlock</b> in Settings for quicker, secure entry.</span></li>
+</ol>
+<a class="btn btn-primary" href="Sentinex-Vault.apk" download style="margin-top:24px"><span data-icon="download"></span>Download Sentinex-Vault.apk</a>
+</div>
+<div class="panel warn rv" style="--d:.1s"><h3>⚠️ About Play Protect warnings</h3>
+<p>Because this APK comes directly from HeetDevLab instead of the Play Store, Android may show a <b>Play Protect</b> or <b>“unknown source”</b> warning during install. That warning appears for every direct APK — it does not mean the app is harmful.</p>
+<p>Only install the APK downloaded from this official page. If you got the file from somewhere else, delete it and download a fresh copy here.</p>
+<p style="margin-bottom:0">Your files never leave your phone: the vault works fully offline and nothing is uploaded.</p>
+</div>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<div class="sec-head center rv"><span class="eyebrow">FAQ</span><h2>Questions, <span class="grad">answered honestly</span></h2></div>
+<div class="faq-list">
+<details class="rv"><summary>Is Sentinex Vault on the Play Store?</summary><p>No. Sentinex Vault is distributed as a direct APK download from this official HeetDevLab page. If you see it listed anywhere else, it isn't from us.</p></details>
+<details class="rv"><summary>Where are my files stored?</summary><p>Only on your device. Imported files are AES-GCM encrypted locally inside the vault, and nothing is uploaded to any cloud or server. If you delete the app, the encrypted vault data goes with it — so export anything important first.</p></details>
+<details class="rv"><summary>What can I keep in the vault?</summary><p>Photos in Albums, private Videos, Files &amp; documents (like PDFs), and Audio recordings — with search, favourites, a built-in audio player, Trash restore and a storage overview.</p></details>
+<details class="rv"><summary>How do I unlock my vault?</summary><p>With the PIN you set, or with biometric unlock (fingerprint / face) if you turn it on in Settings. The system biometric prompt appears when you open the locked vault, and your PIN always remains available.</p></details>
+<details class="rv"><summary>What if I forget my PIN?</summary><p>Because your vault is encrypted on your device and nothing is uploaded, there is no server that can reset your PIN for you — that is the trade-off of true local privacy. Keep your PIN somewhere safe, and enable biometric unlock as a second way in.</p></details>
+<details class="rv"><summary>Does it need internet or an account?</summary><p>No account and no sign-up. The vault is local-only and works offline; your private files stay on your phone.</p></details>
+</div></div></section>
+
+<section id="review" class="alt"><div class="wrap">
+<div class="review-grid">
+<div class="rv"><span class="eyebrow">Your review</span>
+<h2 style="font-size:clamp(1.9rem,4.6vw,2.7rem);font-weight:800;margin:14px 0 12px">Tried Sentinex Vault? <span class="grad">Tell us.</span></h2>
+<p style="color:var(--muted)">Real feedback from real users shapes every HeetDevLab update. Pick a rating, write a few words, and it lands straight in our inbox.</p></div>
+<form class="panel rv" style="--d:.1s" action="https://formsubmit.co/sentinex.official.app@gmail.com" method="POST">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_subject" value="Sentinex Vault — New Review">
+<input type="hidden" name="Rating" id="ratingField" value="">
+<label class="flabel" style="margin-top:0">Your rating</label>
+<div class="stars" id="stars" role="radiogroup" aria-label="Star rating">
+<button type="button" data-v="1" aria-label="1 star">★</button><button type="button" data-v="2" aria-label="2 stars">★</button><button type="button" data-v="3" aria-label="3 stars">★</button><button type="button" data-v="4" aria-label="4 stars">★</button><button type="button" data-v="5" aria-label="5 stars">★</button>
+</div>
+<p class="rating-lbl" id="ratingLbl">Tap a star to rate</p>
+<label class="flabel" for="rvName">Your name (optional)</label>
+<input type="text" id="rvName" name="Name" placeholder="Your name" autocomplete="name">
+<label class="flabel" for="rvMsg">Your review</label>
+<textarea id="rvMsg" name="Review" rows="4" placeholder="What did you like? What should improve?" required></textarea>
+<button class="btn btn-primary" type="submit" style="margin-top:20px;width:100%">Send review</button>
+</form>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="dev-card rv">
+<span class="big-ic" data-ic="42"></span>
+<div><h3>HeetDevLab</h3><p>Sentinex Vault is built by Heet Shah (HeetDevLab) in India — privacy-first Android apps, made with care and no shortcuts.</p></div>
+<div class="dev-links">
+<a href="mailto:sentinex.official.app@gmail.com">✉️ sentinex.official.app@gmail.com</a>
+<a href="https://heetdevlab.github.io/" target="_blank" rel="noopener">HeetDevLab main site ↗</a>
+<a href="https://heetdevlab.github.io/Sentinex/" target="_blank" rel="noopener">Sentinex Secure — App Lock ↗</a>
+</div>
+</div></div></section>
+
+<footer><div class="wrap foot">
+<a class="brand" href="#top" style="margin-right:0"><span class="bic" data-ic="24"></span><span>Sentinex Vault<small>HeetDevLab</small></span></a>
+<p>© HeetDevLab · Made in India 🇮🇳<br>Your private space, protected.</p>
+<div class="foot-links">
+<a href="#features">Features</a><a href="#screens">Screens</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+<a href="https://heetdevlab.github.io/" target="_blank" rel="noopener">HeetDevLab</a>
+<a href="https://heetdevlab.github.io/Sentinex/" target="_blank" rel="noopener">Sentinex Secure</a>
+<a href="Sentinex-Vault.apk" download>Download APK</a>
+</div>
+</div></footer>
+
+<div class="sticky-bar" id="stickyBar">
+<div><b>Sentinex Vault</b><span>AES-GCM · 100% local</span></div>
+<a class="btn btn-primary" href="Sentinex-Vault.apk" download>Download APK</a>
+</div>
 <script>
-(() => {
- const starField=document.getElementById('stars');
- for(let i=0;i<48;i++){const s=document.createElement('i');s.className='star';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.animationDuration=(3+Math.random()*4)+'s';starField.appendChild(s)}
- const menu=document.getElementById('hamburger'),links=document.getElementById('navLinks'),overlay=document.getElementById('navOverlay');
- function closeMenu(){menu.classList.remove('active');links.classList.remove('open');overlay.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu');document.body.style.overflow=''}
- menu.addEventListener('click',()=>{const open=!links.classList.contains('open');menu.classList.toggle('active',open);links.classList.toggle('open',open);overlay.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu');document.body.style.overflow=open?'hidden':''});
- overlay.addEventListener('click',closeMenu);links.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));window.addEventListener('resize',()=>{if(window.innerWidth>680)closeMenu()});
- document.querySelectorAll('.faq-question').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.closest('.faq-item'),open=item.classList.toggle('open');btn.setAttribute('aria-expanded',String(open))}));
- const observer=('IntersectionObserver' in window)?new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12}):null;
- document.querySelectorAll('.reveal').forEach(el=>observer?observer.observe(el):el.classList.add('visible'));
- document.getElementById('year').textContent=new Date().getFullYear();
+(function(){
+"use strict";
+var C="#4fc3f7";
+function svg(p,s,c){return '<svg width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 24 24" fill="'+(c||C)+'" aria-hidden="true">'+p+'</svg>';}
+var P={
+shield:'<path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/>',
+lock:'<path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/><circle cx="12" cy="16" r="1.8" fill="#0a1830"/>',
+home:'<path d="M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6h-2v6H7a1 1 0 0 1-1-1v-9H3z"/>',
+image:'<path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm4.5 4A1.8 1.8 0 1 0 8.5 11.6 1.8 1.8 0 0 0 8.5 8zM5 18l4.5-5 3 3.2L16 12l3 3.4V18z"/>',
+doc:'<path d="M7 2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm6 1.5V8h4.5z"/>',
+gear:'<path d="M12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5zm9 3.5l-2 .5a7 7 0 0 1-.6 1.5l1.2 1.7-1.8 1.8-1.7-1.2a7 7 0 0 1-1.5.6L14 19h-4l-.5-2.1a7 7 0 0 1-1.5-.6L6.3 17.5 4.5 15.7 5.7 14A7 7 0 0 1 5 12.5L3 12V8h2l.5-2a7 7 0 0 1 .6-1.5L4.9 2.8 6.7 1l1.7 1.2a7 7 0 0 1 1.5-.6L10 0h4l.5 2.1a7 7 0 0 1 1.5.6L17.7 1.5l1.8 1.8-1.2 1.7a7 7 0 0 1 .6 1.5L21 8z" transform="translate(0 1)"/>',
+video:'<path d="M4 6h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm13 4.2l4-2.4v8.4l-4-2.4z"/>',
+music:'<path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.34 0 .67.07 1 .2V4l12-2.5V15a2.5 2.5 0 1 1-1.5-2.3V6.1L9 7.9z"/>',
+id:'<path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm5.5 2A2.5 2.5 0 1 0 8.5 12 2.5 2.5 0 0 0 8.5 7zM5 18c.6-1.9 1.9-3 3.5-3s2.9 1.1 3.5 3zm9-9h5v2h-5zm0 4h5v2h-5z"/>',
+trash:'<path d="M9 3h6l1 2h4v2H4V5h4zm-3 4h12l-1 13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zm4 2v9h1.6V9zm3.4 0v9H15V9z"/>',
+db:'<path d="M12 2C7 2 3 3.8 3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6c0-2.2-4-4-9-4zm0 2c4.4 0 7 1.3 7 2s-2.6 2-7 2-7-1.3-7-2 2.6-2 7-2zm-7 6.2C6.6 11.3 9.1 12 12 12s5.4-.7 7-1.8V14c0 .7-2.6 2-7 2s-7-1.3-7-2zm0 6c1.6 1.1 4.1 1.8 7 1.8s5.4-.7 7-1.8V18c0 .7-2.6 2-7 2s-7-1.3-7-2z"/>',
+finger:'<path d="M12 2a9 9 0 0 1 9 9c0 3-.6 6-1.6 8.6l-2.3-.9C18 16.5 18.5 13.8 18.5 11A6.5 6.5 0 0 0 12 4.5 6.5 6.5 0 0 0 5.5 11c0 1 .1 2.2.4 3.4l-2.4.6A15 15 0 0 1 3 11a9 9 0 0 1 9-9zm0 5a4 4 0 0 1 4 4c0 3-.5 5.8-1.4 8.2l-2.3-.8c.8-2.2 1.2-4.7 1.2-7.4a1.5 1.5 0 0 0-3 0c0 3.4-.4 6.6-1.2 9.4l-2.4-.6c.7-2.7 1.1-5.6 1.1-8.8a4 4 0 0 1 4-4z"/>',
+play:'<path d="M8 5v14l11-7z"/>',
+chev:'<path d="M9 5l7 7-7 7-1.6-1.6L12.8 12 7.4 6.6z"/>',
+back:'<path d="M15 5l-7 7 7 7 1.6-1.6L11.2 12l5.4-5.4z"/>',
+check:'<path d="M9.5 16.2L5.3 12l-1.6 1.6 5.8 5.8L20.3 8.6 18.7 7z"/>',
+download:'<path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4L11 13.2zM5 19h14v2H5z"/>',
+cloudOff:'<path d="M19.8 18.4l1.6 1.6-1.4 1.4L2.6 4 4 2.6l3.2 3.2A5 5 0 0 1 9.5 5h.4A5.5 5.5 0 0 1 15.4 8h.6a4.5 4.5 0 0 1 4.5 4.5c0 .5-.1 1-.3 1.5zM7 9.5A3.5 3.5 0 0 0 6 16.4h8.4z"/>'
+};
+function icon(name,size,color){return svg(P[name]||P.shield,size,color);}
+function appIcon(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 64 64" aria-hidden="true"><path fill="#38bdf8" d="M32 3 54 11v18c0 15-9.4 26.4-22 32C19.4 55.4 10 44 10 29V11z"/><rect x="22" y="29" width="20" height="16" rx="3" fill="#071a3f"/><path d="M26 29v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#071a3f" stroke-width="4"/><circle cx="32" cy="37" r="3" fill="#38bdf8"/></svg>';}
+document.querySelectorAll("[data-ic]").forEach(function(el){el.innerHTML=appIcon(+el.getAttribute("data-ic")||26);});
+document.querySelectorAll("[data-icon]").forEach(function(el){
+  var n=el.getAttribute("data-icon"),white=/W$/.test(n),base=white?n.slice(0,-1):n;
+  var size=base==="musicBig"?54:(base==="docSm"?18:24);
+  el.innerHTML=icon(base,size,white?"#fff":(base==="check"?"currentColor":C));
+  el.style.display="inline-grid";el.style.placeItems="center";
+});
+/* theme */
+var root=document.documentElement,knob=document.getElementById("themeKnob");
+function setTheme(t){root.setAttribute("data-theme",t);knob.textContent=t==="dark"?"🌙":"☀️";}
+if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches)setTheme("light");
+document.getElementById("themeBtn").addEventListener("click",function(){setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");});
+/* burger */
+var mm=document.getElementById("mobileMenu");
+document.getElementById("burger").addEventListener("click",function(){mm.classList.toggle("open");});
+mm.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){mm.classList.remove("open");});});
+/* clock + greeting */
+function tick(){var d=new Date(),h=d.getHours(),m=("0"+d.getMinutes()).slice(-2),h12=h%12||12;
+document.getElementById("clock").textContent=h12+":"+m;
+document.getElementById("greet").textContent=h<12?"Good morning":(h<17?"Good afternoon":"Good evening");}
+tick();setInterval(tick,30000);
+/* views */
+var bnav=document.getElementById("bnav"),unlocked=false;
+function show(id){
+  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+id);});
+  bnav.style.display=(unlocked&&id!=="lock"&&id!=="player")?"grid":"none";
+  var tab={home:"home",albums:"albums",files:"files",settings:"settings",videos:"home",audio:"home",trash:"settings",storage:"settings",pinsec:"settings"}[id];
+  bnav.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-go")===tab);});
+}
+document.addEventListener("click",function(e){
+  var g=e.target.closest("[data-go]");if(g&&unlocked)show(g.getAttribute("data-go"));
+});
+/* keypad */
+var keys=[["1",""],["2","ABC"],["3","DEF"],["4","GHI"],["5","JKL"],["6","MNO"],["7","PQRS"],["8","TUV"],["9","WXYZ"],["finger",""],["0",""],["back","⌫"]];
+var kp=document.getElementById("keypad"),pin="",dots=document.querySelectorAll("#dots i"),msg=document.getElementById("pinMsg");
+keys.forEach(function(k){
+  var b=document.createElement("button");b.type="button";
+  if(k[0]==="finger"){b.className="key ghost";b.innerHTML=icon("finger",27,C);b.setAttribute("aria-label","Unlock with fingerprint");}
+  else if(k[0]==="back"){b.className="key ghost";b.textContent="⌫";b.setAttribute("aria-label","Delete digit");}
+  else{b.className="key";b.innerHTML="<span>"+k[0]+(k[1]?"<small>"+k[1]+"</small>":"")+"</span>";}
+  b.addEventListener("click",function(){press(k[0]);});
+  kp.appendChild(b);
+});
+function renderDots(){dots.forEach(function(d,i){d.classList.toggle("fill",i<pin.length);});}
+function unlock(){unlocked=true;var ph=document.getElementById("phone");ph.classList.remove("unlocking");void ph.offsetWidth;ph.classList.add("unlocking");pin="";renderDots();msg.textContent="Demo PIN is 2580 — try it";msg.classList.remove("err");show("home");}
+function press(k){
+  if(k==="finger"){msg.textContent="Biometric recognised ✓";var lv=document.getElementById("v-lock");lv.classList.remove("fp-pulse");void lv.offsetWidth;lv.classList.add("fp-pulse");setTimeout(unlock,650);return;}
+  if(k==="back"){pin=pin.slice(0,-1);renderDots();return;}
+  if(pin.length>=4)return;
+  pin+=k;renderDots();
+  if(pin.length===4){
+    if(pin==="2580"){msg.textContent="Welcome back ✓";setTimeout(unlock,450);}
+    else{msg.textContent="Wrong PIN — try 2580";msg.classList.add("err");var lv2=document.getElementById("v-lock");lv2.classList.remove("err-flash");void lv2.offsetWidth;lv2.classList.add("err-flash");if(navigator.vibrate)navigator.vibrate(120);
+      var d=document.getElementById("dots");d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");
+      setTimeout(function(){pin="";renderDots();},650);}
+  }
+}
+document.getElementById("lockNow").addEventListener("click",function(){unlocked=false;show("lock");});
+/* demo data */
+var starSvg='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/></svg>';
+function row(item){
+  return '<div class="frow" role="button" tabindex="0" aria-label="Open '+item.name+'" data-name="'+(item.name+" "+item.type).toLowerCase()+'"><span class="fic">'+item.tile+'</span><span class="fmeta"><b>'+item.name+'</b><span>'+item.size+" · "+item.type+'</span></span><button class="star" type="button" aria-label="Favourite '+item.name+'">'+starSvg+'</button>'+(item.action||'<span class="fchev">'+icon("chev",20,"#93a9cf")+"</span>")+"</div>";
+}
+var files=[{name:"Passport-scan.pdf",size:"618 KB",type:"PDF",tile:"PDF"},{name:"College-notes.pdf",size:"1.2 MB",type:"PDF",tile:"PDF"},{name:"Family-photo.jpg",size:"220 KB",type:"JPEG",tile:icon("image",24,C)}];
+var videos=[{name:"Birthday-clip.mp4",size:"89.0 MB",type:"MP4",tile:icon("play",24,C),action:'<span class="fchev">'+icon("play",20,"#93a9cf")+"</span>"},{name:"Trip-highlights.mp4",size:"975 KB",type:"MP4",tile:icon("play",24,C),action:'<span class="fchev">'+icon("play",20,"#93a9cf")+"</span>"}];
+var audios=[{name:"Morning-voice-note.mp3",size:"1.7 MB",type:"MPEG",tile:icon("music",24,C)},{name:"Lecture-recording.mp3",size:"5.0 MB",type:"MPEG",tile:icon("music",24,C)},{name:"Favourite-track.flac",size:"24.6 MB",type:"FLAC",tile:icon("music",24,C)}];
+document.getElementById("filesList").innerHTML=files.map(row).join("");
+document.getElementById("videosList").innerHTML=videos.map(row).join("");
+document.getElementById("audioList").innerHTML=audios.map(function(a){a.action='<button class="star play-open" type="button" data-title="'+a.name+'" data-meta="'+a.size+" · audio/"+(a.type==="FLAC"?"flac":"mpeg")+'" aria-label="Play '+a.name+'" style="color:#93a9cf">'+icon("play",21,"#93a9cf")+"</button>";return row(a);}).join("");
+document.addEventListener("click",function(e){
+  var s=e.target.closest(".star:not(.play-open)");if(s)s.classList.toggle("on");
+  var p=e.target.closest(".play-open");
+  if(p){document.getElementById("playerTitle").textContent=p.getAttribute("data-title");document.getElementById("playerMeta").textContent=p.getAttribute("data-meta");resetPlayer();show("player");}
+});
+/* search filter */
+document.querySelectorAll("[data-filter]").forEach(function(inp){
+  inp.addEventListener("input",function(){
+    var q=inp.value.trim().toLowerCase(),list=document.getElementById(inp.getAttribute("data-filter")),visible=0;
+    list.querySelectorAll(".frow").forEach(function(r){var ok=!q||r.getAttribute("data-name").indexOf(q)>-1;r.style.display=ok?"flex":"none";if(ok)visible++;});
+    var empty=list.parentElement.querySelector(".empty");if(empty)empty.style.display=visible?"none":"block";
+  });
+});
+/* albums tiles */
+var tiles=[["linear-gradient(150deg,#0ea5e9,#1e3a8a)","Family"],["linear-gradient(150deg,#7c5cff,#312e81)","Trips"],["linear-gradient(150deg,#0db39a,#134e4a)","Nature"],["linear-gradient(150deg,#f59e0b,#7c2d12)","Celebrations"]];
+document.getElementById("pgrid").innerHTML=tiles.map(function(t){return '<div class="ptile" role="button" tabindex="0" aria-label="Open photo '+t[1]+'" style="background:'+t[0]+'"><span class="plock">'+icon("lock",14,C)+"</span><span>"+t[1]+"</span></div>";}).join("");
+/* biometric toggle */
+var bio=document.getElementById("bioTgl");
+bio.addEventListener("click",function(){
+  var on=bio.classList.toggle("on");bio.setAttribute("aria-pressed",on);
+  document.getElementById("bioTxt").textContent=on?"On — the system biometric prompt appears when you open the locked vault. PIN remains available.":"Off — your vault opens with your PIN only.";
+});
+/* player */
+var DUR=107,pos=0,timer=null,playing=false,speeds=[1,1.25,1.5,2],speedIdx=0,repeat=false;
+var fill=document.getElementById("seekFill"),dot=document.getElementById("seekDot"),cur=document.getElementById("curT"),ready=document.getElementById("readyTxt"),playLbl=document.getElementById("playLbl"),art=document.getElementById("art");
+function fmt(s){return Math.floor(s/60)+":"+("0"+Math.floor(s%60)).slice(-2);}
+function paint(){var pc=(pos/DUR*100)+"%";fill.style.width=pc;dot.style.left=pc;cur.textContent=fmt(pos);}
+function resetPlayer(){pos=0;playing=false;clearInterval(timer);playLbl.textContent="Play audio";ready.textContent="Ready to play";art.classList.remove("spin");paint();}
+document.getElementById("playBtn").addEventListener("click",function(){
+  playing=!playing;
+  playLbl.textContent=playing?"Pause":"Play audio";
+  ready.textContent=playing?"Now playing":"Paused";
+  art.classList.toggle("spin",playing);
+  clearInterval(timer);
+  if(playing)timer=setInterval(function(){pos+=0.25*speeds[speedIdx];if(pos>=DUR){if(repeat){pos=0;paint();return;}resetPlayer();ready.textContent="Finished — tap play to replay";return;}paint();},250);
+});
+document.getElementById("skipBack").addEventListener("click",function(){pos=Math.max(0,pos-10);paint();});
+document.getElementById("skipFwd").addEventListener("click",function(){pos=Math.min(DUR,pos+10);paint();});
+paint();
+document.getElementById("speedBtn").addEventListener("click",function(){speedIdx=(speedIdx+1)%speeds.length;this.textContent="Speed "+speeds[speedIdx].toFixed(2).replace(/0$/,"")+"×";this.classList.toggle("on",speedIdx>0);});
+document.getElementById("repeatBtn").addEventListener("click",function(){repeat=!repeat;this.textContent=repeat?"Repeat on 🔁":"Repeat off";this.classList.toggle("on",repeat);});
+document.querySelector(".seek").addEventListener("click",function(e){var r=this.getBoundingClientRect();pos=Math.max(0,Math.min(DUR,(e.clientX-r.left)/r.width*DUR));paint();});
+document.querySelectorAll(".export-btn").forEach(function(b){b.addEventListener("click",function(){if(window.vaultToast)window.vaultToast("⬇️ Exporting a decrypted copy… (demo)");});});
+/* gallery */
+function miniPhone(title,sub,inner){return '<figure class="gitem"><div class="phone"><div class="screen"><div class="punch"></div><div class="mini">'+inner+'</div><div class="gesture"></div></div></div><figcaption>'+title+"<span>"+sub+"</span></figcaption></figure>";}
+function mNav(on){var t=[["home","Home"],["image","Albums"],["doc","Files"],["gear","Settings"]];
+return '<div class="bnav" style="left:10px;right:10px;bottom:12px">'+t.map(function(x){return '<button type="button" class="'+(x[1]===on?"on":"")+'" tabindex="-1"><span class="nic">'+icon(x[0],20,x[1]===on?C:"#93a9cf")+"</span>"+x[1]+"</button>";}).join("")+"</div>";}
+var gal=[
+miniPhone("Home","Protection status & overview",'<div class="ahead"><span class="aic">'+appIcon(24)+'</span><div><b>Sentinex Vault</b><span>Your private space</span></div><span class="pill">LOCAL</span></div><div class="greet">Good evening</div><p class="gsub">Your private space, made simple.</p><div class="prot"><div class="prow"><span class="pic">'+icon("shield",24,C)+'</span><div><small>Protection status</small><b>Encrypted on this device</b></div></div><p>Imported files are AES-GCM encrypted locally. Nothing is uploaded.</p></div><h4 class="asec">Quick access</h4><div class="quick">'+[["image","Albums"],["video","Videos"],["doc","Files"],["music","Audio"]].map(function(q){return '<span class="qtile">'+icon(q[0],22,C)+q[1]+"</span>";}).join("")+"</div>"+mNav("Home")),
+miniPhone("Albums","Private images, encrypted",'<div class="ltitle">Albums</div><p class="lsub">Private images, encrypted on this device</p><div class="tip"><span class="tic">i</span><span>Tap a photo to preview. Long-press to move it to Trash.</span></div><div class="pgrid">'+tiles.map(function(t){return '<div class="ptile" style="background:'+t[0]+'"><span>'+t[1]+"</span></div>";}).join("")+"</div>"+mNav("Albums")),
+miniPhone("Files & documents","Search, star, secured",'<div class="ltitle">Files &amp; documents</div><p class="lsub">Private documents · 3 items secured</p><button class="big-btn" type="button" tabindex="-1">+&nbsp; Import files</button>'+files.map(row).join("")+mNav("Files")),
+miniPhone("Videos","Private clips, encrypted",'<div class="ltitle">Videos</div><p class="lsub">Private clips, encrypted on this device</p><button class="big-btn" type="button" tabindex="-1">+&nbsp; Import videos</button>'+videos.map(row).join("")+mNav("Home")),
+miniPhone("Audio","Recordings + built-in player",'<div class="ltitle">Audio</div><p class="lsub">Private recordings, encrypted on this device</p><button class="big-btn" type="button" tabindex="-1">+&nbsp; Import audio</button>'+audios.map(row).join("")+mNav("Home")),
+miniPhone("Settings","PIN, biometric & storage",'<div class="ltitle">Settings</div><p class="lsub">Make Sentinex feel like yours</p><div class="set-label">PRIVACY &amp; SECURITY</div><div class="srow"><span class="sic2">'+icon("lock",22,C)+'</span><span class="smeta"><b>PIN &amp; security</b><span>Change PIN and auto-lock options</span></span></div><div class="srow"><span class="sic2">'+icon("finger",22,C)+'</span><span class="smeta"><b>Biometric unlock</b><span>PIN remains available</span></span><span class="tgl on"><i></i></span></div><div class="set-label">VAULT &amp; STORAGE</div><div class="srow"><span class="sic2">'+icon("db",22,C)+'</span><span class="smeta"><b>Storage manager</b><span>Space your secured files use</span></span></div><div class="srow"><span class="sic2">'+icon("trash",22,C)+'</span><span class="smeta"><b>Trash</b><span>Restore or permanently delete</span></span></div>'+mNav("Settings"))
+];
+document.getElementById("gallery").innerHTML=gal.join("");
+/* review stars */
+var labels={1:"⭐ Poor",2:"⭐⭐ Average",3:"⭐⭐⭐ Good",4:"⭐⭐⭐⭐ Very Good",5:"⭐⭐⭐⭐⭐ Excellent"};
+var starBtns=document.querySelectorAll("#stars button");
+starBtns.forEach(function(b){b.addEventListener("click",function(){
+  var v=+b.getAttribute("data-v");
+  starBtns.forEach(function(x){x.classList.toggle("on",+x.getAttribute("data-v")<=v);});
+  document.getElementById("ratingField").value=labels[v];
+  document.getElementById("ratingLbl").textContent=labels[v];
+});});
+/* reveal + progress + sticky */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
+var bar=document.getElementById("stickyBar"),prog=document.getElementById("progress");
+window.addEventListener("scroll",function(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  prog.style.width=(max>0?h.scrollTop/max*100:0)+"%";
+  var hero=document.querySelector(".hero");bar.classList.toggle("show",h.scrollTop>(hero?hero.offsetHeight:900));
+},{passive:true});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+var C="#4fc3f7";
+function ic(p,s){return '<svg width="'+(s||24)+'" height="'+(s||24)+'" viewBox="0 0 24 24" fill="'+C+'" aria-hidden="true">'+p+'</svg>';}
+var P={image:'<path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm4.5 4A1.8 1.8 0 1 0 8.5 11.6 1.8 1.8 0 0 0 8.5 8zM5 18l4.5-5 3 3.2L16 12l3 3.4V18z"/>',
+doc:'<path d="M7 2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm6 1.5V8h4.5z"/>',
+play:'<path d="M8 5v14l11-7z"/>',
+music:'<path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.34 0 .67.07 1 .2V4l12-2.5V15a2.5 2.5 0 1 1-1.5-2.3V6.1L9 7.9z"/>'};
+var starSvg='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/></svg>';
+
+/* ---------- toast ---------- */
+var toastEl=$("#phoneToast"),toastTxt=$("#toastTxt"),undoBtn=$("#toastUndo"),toastTimer=null,undoFn=null;
+window.vaultToast=function(msg,undo){
+  toastTxt.textContent=msg;undoFn=undo||null;
+  undoBtn.classList.toggle("show",!!undo);
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toastEl.classList.remove("show");},4200);
+};
+undoBtn.addEventListener("click",function(){toastEl.classList.remove("show");if(undoFn)undoFn();undoFn=null;});
+
+/* ---------- ripple on every pressable ---------- */
+document.addEventListener("pointerdown",function(e){
+  var t=e.target.closest("button,.btn,.ptile,.frow,.feat");
+  if(!t||t.closest(".gal"))return;
+  var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height);
+  var rip=document.createElement("span");rip.className="rip";
+  rip.style.width=rip.style.height=d+"px";
+  rip.style.left=(e.clientX-r.left-d/2)+"px";rip.style.top=(e.clientY-r.top-d/2)+"px";
+  if(getComputedStyle(t).position==="static")t.style.position="relative";
+  t.style.overflow="hidden";t.appendChild(rip);
+  setTimeout(function(){rip.remove();},600);
+});
+
+/* ---------- theme crossfade + menu aria ---------- */
+$("#themeBtn").addEventListener("click",function(){
+  document.documentElement.classList.add("theme-anim");
+  setTimeout(function(){document.documentElement.classList.remove("theme-anim");},600);
+});
+var burger=$("#burger"),mm=$("#mobileMenu");
+burger.addEventListener("click",function(){burger.setAttribute("aria-expanded",mm.classList.contains("open"));});
+
+/* ---------- try PIN chip + lock again ---------- */
+function scrollToPhone(){$("#phone").scrollIntoView({behavior:"smooth",block:"center"});}
+$("#tryPin").addEventListener("click",function(){
+  scrollToPhone();
+  if(!$("#v-lock").classList.contains("on")){window.vaultToast("🔓 Vault is already unlocked — tap around!");return;}
+  var keys=$$("#keypad .key");
+  ["2","5","8","0"].forEach(function(d,i){
+    setTimeout(function(){
+      var k=keys.filter(function(b){return b.textContent.trim().charAt(0)===d;})[0];
+      if(k)k.click();
+    },350+i*320);
+  });
+});
+$$(".lock-again").forEach(function(b){
+  b.addEventListener("click",function(){
+    $("#lockNow").click();scrollToPhone();
+    setTimeout(function(){window.vaultToast("🔒 Vault locked — PIN 2580 ya fingerprint se kholo");},350);
+  });
+});
+
+/* ---------- counts ---------- */
+var cnt={albums:4,videos:2,files:3,audio:3},totalMB=128;
+var cntEl={albums:$("#cntAlbums"),videos:$("#cntVideos"),files:$("#cntFiles"),audio:$("#cntAudio")};
+function paintCounts(){
+  var total=cnt.albums+cnt.videos+cnt.files+cnt.audio;
+  Object.keys(cnt).forEach(function(k){if(cntEl[k])cntEl[k].textContent=cnt[k];});
+  $("#totalItems").textContent=total;
+  $("#ofoot").textContent=total+" items · "+totalMB+" MB used in your vault";
+  $("#storageSub").textContent=totalMB+" MB used in your vault · all on this device";
+}
+function bump(type,delta,mb){cnt[type]=Math.max(0,cnt[type]+delta);totalMB=Math.max(0,totalMB+(mb||0));paintCounts();}
+
+/* animated counter when Home first opens */
+var counted=false;
+new MutationObserver(function(){
+  if(!counted&&$("#v-home").classList.contains("on")){
+    counted=true;var target=cnt.albums+cnt.videos+cnt.files+cnt.audio,n=0,el=$("#totalItems");
+    var iv=setInterval(function(){n++;el.textContent=n;if(n>=target){clearInterval(iv);paintCounts();}},90);
+  }
+}).observe($("#v-home"),{attributes:true,attributeFilter:["class"]});
+
+/* ---------- trash icons open Trash view ---------- */
+$$('.icon-btn[aria-label="Trash"]').forEach(function(b){b.setAttribute("data-go","trash");});
+
+/* ---------- import sheet + simulated add ---------- */
+var sheet=$("#phoneSheet"),sheetBack=$("#sheetBack"),sheetTimer=null,importN={albums:0,files:0,videos:0,audio:0};
+var grads=["linear-gradient(150deg,#38bdf8,#1e40af)","linear-gradient(150deg,#f472b6,#831843)","linear-gradient(150deg,#34d399,#065f46)","linear-gradient(150deg,#fbbf24,#92400e)","linear-gradient(150deg,#a78bfa,#4c1d95)"];
+function closeSheet(){sheet.classList.remove("show");sheetBack.classList.remove("show");clearTimeout(sheetTimer);}
+$("#sheetCancel").addEventListener("click",function(){closeSheet();window.vaultToast("Import cancelled");});
+sheetBack.addEventListener("click",closeSheet);
+
+function makeRow(name,size,type,tile,action){
+  var d=document.createElement("div");d.className="frow new-item";
+  d.setAttribute("data-name",(name+" "+type).toLowerCase());
+  d.innerHTML='<span class="fic">'+tile+'</span><span class="fmeta"><b>'+name+'</b><span>'+size+" · "+type+'</span></span>'+
+    '<button class="star" type="button" aria-label="Favourite '+name+'">'+starSvg+"</button>"+(action||"");
+  return d;
+}
+function updateSub(viewId,count){
+  var sub=$("#v-"+viewId+" .lsub");if(!sub)return;
+  sub.textContent=sub.textContent.replace(/\d+ items secured/,count+" items secured");
+}
+function doImport(type){
+  importN[type]++;
+  var n=importN[type];
+  if(type==="albums"){
+    var tile=document.createElement("div");tile.className="ptile new-item";
+    tile.style.background=grads[n%grads.length];
+    tile.innerHTML='<span class="plock">'+ic('<path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/>',14)+"</span><span>New photo "+n+"</span>";
+    $("#pgrid").prepend(tile);bindTile(tile);bump("albums",1,3);
+  }else if(type==="files"){
+    var r1=makeRow("Imported-document-"+n+".pdf","412 KB","PDF","PDF");
+    $("#filesList").prepend(r1);bump("files",1,1);updateSub("files",cnt.files);
+  }else if(type==="videos"){
+    var r2=makeRow("Imported-clip-"+n+".mp4","24.5 MB","MP4",ic(P.play),'<span class="fchev">'+ic(P.play,20)+"</span>");
+    $("#videosList").prepend(r2);bump("videos",1,25);updateSub("videos",cnt.videos);
+  }else if(type==="audio"){
+    var name="Imported-recording-"+n+".mp3";
+    var r3=makeRow(name,"2.4 MB","MPEG",ic(P.music),
+      '<button class="star play-open" type="button" data-title="'+name+'" data-meta="2.4 MB · audio/mpeg" aria-label="Play '+name+'" style="color:#93a9cf">'+ic(P.play,21)+"</button>");
+    $("#audioList").prepend(r3);bump("audio",1,2);updateSub("audio",cnt.audio);
+  }
+  window.vaultToast("✅ Added & AES-GCM encrypted in your vault");
+}
+$$(".add-btn,.big-btn").forEach(function(btn){
+  if(btn.classList.contains("export-btn")||btn.closest(".gal"))return;
+  btn.addEventListener("click",function(){
+    var view=btn.closest(".view");if(!view)return;
+    var type=view.id.replace("v-","");
+    $("#sheetTitle").textContent=btn.textContent.replace("+","").trim()+" — demo";
+    sheet.classList.remove("show");void sheet.offsetWidth;
+    sheet.classList.add("show");sheetBack.classList.add("show");
+    clearTimeout(sheetTimer);
+    sheetTimer=setTimeout(function(){closeSheet();doImport(type);},1050);
+  });
+});
+
+/* ---------- sort chips: Newest <-> Oldest ---------- */
+$$(".sort-chip").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    var view=chip.closest(".view"),list=view?view.querySelector("[id$='List']"):null;
+    var oldest=chip.textContent.trim()==="Newest";
+    chip.textContent=oldest?"Oldest":"Newest";
+    if(list){$$(".frow",list).reverse().forEach(function(r){list.appendChild(r);r.classList.remove("new-item");void r.offsetWidth;r.classList.add("new-item");});}
+    window.vaultToast(oldest?"↕️ Sorted: oldest first":"↕️ Sorted: newest first");
+  });
+});
+
+/* ---------- star feedback ---------- */
+document.addEventListener("click",function(e){
+  var s=e.target.closest(".star:not(.play-open)");
+  if(s&&!s.closest(".gal"))window.vaultToast(s.classList.contains("on")?"⭐ Added to favourites":"☆ Removed from favourites");
+});
+
+/* ---------- preview overlay ---------- */
+var preview=$("#preview"),pvArt=$("#pvArt"),pvPlay=$("#pvPlay"),pvProg=$("#pvProg"),pvTimer=null,pvPos=0,pvPlaying=false;
+var current=null; /* {el,type,name} */
+function stopPv(){clearInterval(pvTimer);pvPlaying=false;pvPlay.textContent="▶";}
+function openPreview(el,type,name,meta,bg){
+  current={el:el,type:type,name:name};
+  $("#pvTitle").textContent=name;$("#pvMeta").textContent=meta+" · AES-GCM encrypted";
+  pvArt.style.background=bg||"linear-gradient(150deg,#0ea5e9,#1e3a8a)";
+  pvPos=0;pvProg.style.width="0";stopPv();
+  pvPlay.style.display=(type==="videos"||type==="albums")?"grid":"none";
+  preview.classList.add("show");
+}
+function closePreview(){preview.classList.remove("show");stopPv();}
+$("#pvClose").addEventListener("click",closePreview);
+preview.addEventListener("click",function(e){if(e.target===preview)closePreview();});
+pvPlay.addEventListener("click",function(){
+  pvPlaying=!pvPlaying;pvPlay.textContent=pvPlaying?"❚❚":"▶";
+  clearInterval(pvTimer);
+  if(pvPlaying)pvTimer=setInterval(function(){
+    pvPos+=2;if(pvPos>=100){pvPos=100;stopPv();}
+    pvProg.style.width=pvPos+"%";
+  },120);
+});
+$("#pvExport").addEventListener("click",function(){closePreview();window.vaultToast("⬇️ Exporting a decrypted copy… (demo)");});
+$("#pvTrash").addEventListener("click",function(){if(current){var c=current;closePreview();moveToTrash(c.el,c.type,c.name);}});
+
+/* rows open preview / player */
+document.addEventListener("click",function(e){
+  if(e.target.closest(".star,.sort-chip,.big-btn,.add-btn,.icon-btn,.bnav,.gal,#preview,#phoneSheet,#phoneToast"))return;
+  var row=e.target.closest(".frow");if(!row||row.closest("#trashList"))return;
+  var view=row.closest(".view");if(!view)return;
+  var type=view.id.replace("v-","");
+  if(type==="audio"){var pb=row.querySelector(".play-open");if(pb)pb.click();return;}
+  var name=row.querySelector("b").textContent,meta=row.querySelector(".fmeta span").textContent;
+  var bg=type==="videos"?"linear-gradient(150deg,#312e81,#0ea5e9)":"linear-gradient(150deg,#0d2f66,#0db39a)";
+  openPreview(row,type,name,meta,bg);
+});
+
+/* ---------- trash: move / restore / delete / undo ---------- */
+var trashList=$("#trashList"),trashEmpty=$("#trashEmpty");
+function paintTrash(){trashEmpty.style.display=trashList.children.length?"none":"block";}
+var mbOf={albums:3,files:1,videos:25,audio:2};
+function moveToTrash(el,type,name){
+  var parent=el.parentElement,index=Array.prototype.indexOf.call(parent.children,el);
+  el.classList.add("removing");
+  setTimeout(function(){
+    el.classList.remove("removing","new-item");
+    el.dataset.type=type;el.dataset.name=name;
+    $$(".star,.fchev,.play-open",el).forEach(function(x){x.remove();});
+    if(el.classList.contains("ptile")){
+      el._origHTML=el.innerHTML;el._origStyle=el.getAttribute("style")||"";
+      el.style.aspectRatio="auto";el.style.minHeight="74px";
+      el.innerHTML='<span style="position:static;display:block;padding:16px;font-size:.85rem">🖼️ '+name+"</span>";
+    }
+    var acts=document.createElement("span");acts.className="trash-actions";
+    acts.innerHTML='<button class="tr-restore" type="button">Restore</button><button class="tr-delete" type="button">Delete</button>';
+    if(el.classList.contains("frow"))el.appendChild(acts);else{el.appendChild(acts);acts.style.cssText="position:absolute;right:10px;bottom:10px";}
+    trashList.appendChild(el);paintTrash();bump(type,-1,-(mbOf[type]||1));
+    if(type!=="albums")updateSub(type,cnt[type]);
+    window.vaultToast("🗑️ Moved to Trash",function(){restoreEl(el,type,parent,index);});
+  },320);
+}
+function restoreEl(el,type,parent,index){
+  var acts=el.querySelector(".trash-actions");if(acts)acts.remove();
+  el.classList.add("new-item");
+  if(el.classList.contains("ptile")&&el._origHTML){el.innerHTML=el._origHTML;el.setAttribute("style",el._origStyle);}
+  var ref=parent.children[index]||null;
+  parent.insertBefore(el,ref);
+  paintTrash();bump(type,1,mbOf[type]||1);
+  if(type!=="albums")updateSub(type,cnt[type]);
+  window.vaultToast("♻️ Restored to your vault");
+}
+trashList.addEventListener("click",function(e){
+  var item=e.target.closest(".frow,.ptile");if(!item)return;
+  var type=item.dataset.type||"files";
+  if(e.target.closest(".tr-restore")){
+    var listId={albums:"pgrid",files:"filesList",videos:"videosList",audio:"audioList"}[type];
+    restoreEl(item,type,document.getElementById(listId),0);
+  }else if(e.target.closest(".tr-delete")){
+    item.classList.add("removing");
+    setTimeout(function(){item.remove();paintTrash();window.vaultToast("🔥 Permanently deleted");},320);
+  }
+});
+paintTrash();
+
+/* ---------- album tiles: tap preview, long-press trash ---------- */
+function bindTile(tile){
+  var timer=null,longPressed=false;
+  tile.addEventListener("pointerdown",function(){
+    longPressed=false;
+    timer=setTimeout(function(){
+      longPressed=true;
+      var name=(tile.querySelector("span:last-child")||{}).textContent||"Photo";
+      if(navigator.vibrate)navigator.vibrate(60);
+      moveToTrash(tile,"albums",name);
+    },650);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+    tile.addEventListener(ev,function(){clearTimeout(timer);});
+  });
+  tile.addEventListener("click",function(){
+    if(longPressed)return;
+    var name=(tile.querySelector("span:last-child")||{}).textContent||"Photo";
+    openPreview(tile,"albums",name,"Photo · encrypted album",tile.style.background);
+  });
+}
+$$("#pgrid .ptile").forEach(bindTile);
+
+/* ---------- settings extras ---------- */
+$("#changePinBtn").addEventListener("click",function(){window.vaultToast("🔑 Demo — real app me yahan naya PIN set hota hai");});
+var autoTgl=$("#autoLockTgl");
+autoTgl.addEventListener("click",function(){
+  var on=autoTgl.classList.toggle("on");autoTgl.setAttribute("aria-pressed",on);
+  $("#autoLockTxt").textContent=on?"On — vault locks when you leave the app":"Off — vault stays open until you lock it";
+  window.vaultToast(on?"🔒 Auto-lock on":"🔓 Auto-lock off");
+});
+var bio=$("#bioTgl");
+bio.addEventListener("click",function(){
+  window.vaultToast(bio.classList.contains("on")?"👆 Biometric unlock on":"👆 Biometric unlock off — PIN only");
+});
+
+/* ---------- FAQ animated accordion ---------- */
+$$("details").forEach(function(d){
+  var sum=d.querySelector("summary");
+  sum.addEventListener("click",function(e){
+    e.preventDefault();
+    if(d.open){
+      var h=d.offsetHeight;
+      d.style.height=h+"px";d.style.overflow="hidden";
+      requestAnimationFrame(function(){
+        d.style.transition="height .4s cubic-bezier(.22,1,.36,1)";
+        d.style.height=sum.offsetHeight+8+"px";
+      });
+      setTimeout(function(){d.open=false;d.style.height="";d.style.overflow="";d.style.transition="";},420);
+    }else{
+      $$("details[open]").forEach(function(o){if(o!==d)o.open=false;});
+      d.open=true;
+      var target=d.offsetHeight;
+      d.style.height=sum.offsetHeight+8+"px";d.style.overflow="hidden";
+      requestAnimationFrame(function(){
+        d.style.transition="height .45s cubic-bezier(.22,1,.36,1)";
+        d.style.height=target+"px";
+      });
+      setTimeout(function(){d.style.height="";d.style.overflow="";d.style.transition="";},470);
+    }
+  });
+});
+
+/* ---------- review stars hover preview ---------- */
+var starBtns=$$("#stars button"),selected=0;
+starBtns.forEach(function(b){
+  b.addEventListener("click",function(){selected=+b.getAttribute("data-v");});
+  b.addEventListener("mouseenter",function(){
+    var v=+b.getAttribute("data-v");
+    starBtns.forEach(function(x){x.classList.toggle("hover-on",+x.getAttribute("data-v")<=v);});
+  });
+  b.addEventListener("mouseleave",function(){
+    starBtns.forEach(function(x){x.classList.remove("hover-on");});
+  });
+});
+
+/* ---------- gallery arrows + dots + drag ---------- */
+var gal=$("#gallery"),dotsWrap=$("#galDots"),items=$$(".gitem",gal);
+items.forEach(function(_,i){
+  var d=document.createElement("button");d.type="button";
+  d.setAttribute("aria-label","Go to screen "+(i+1));
+  if(i===0)d.classList.add("on");
+  d.addEventListener("click",function(){gal.scrollTo({left:items[i].offsetLeft-20,behavior:"smooth"});});
+  dotsWrap.appendChild(d);
+});
+function galStep(dir){
+  var w=items[0]?items[0].offsetWidth+20:280;
+  gal.scrollBy({left:dir*w,behavior:"smooth"});
+}
+$("#galPrev").addEventListener("click",function(){galStep(-1);});
+$("#galNext").addEventListener("click",function(){galStep(1);});
+gal.addEventListener("scroll",function(){
+  var w=items[0]?items[0].offsetWidth+20:280;
+  var idx=Math.max(0,Math.min(items.length-1,Math.round(gal.scrollLeft/w)));
+  $$("button",dotsWrap).forEach(function(d,i){d.classList.toggle("on",i===idx);});
+},{passive:true});
+var dragging=false,startX=0,startL=0;
+gal.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;dragging=true;startX=e.clientX;startL=gal.scrollLeft;gal.style.cursor="grabbing";});
+window.addEventListener("pointermove",function(e){if(dragging)gal.scrollLeft=startL-(e.clientX-startX);});
+window.addEventListener("pointerup",function(){dragging=false;gal.style.cursor="grab";});
+document.addEventListener("keydown",function(e){
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".frow,.ptile")){e.preventDefault();e.target.click();}
+});
+paintCounts();
 })();
 </script>
 </body>
